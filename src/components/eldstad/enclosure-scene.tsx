@@ -17,13 +17,13 @@ export type SceneOptions = { boards: boolean; fire: boolean; camera: CameraView;
 
 function Part({ part, config, textures, boards, tooSmall }: {part: BoxPart; config: EnclosureConfig; textures: SurfaceTextures | null; boards: boolean; tooSmall: boolean}) {
   const invalidate = useThree(s => s.invalidate);
-  const shell = part.kind === 'shell';
+  const shell = part.kind === 'shell' || (part.kind === 'board' && config.profile === 'portal' && !boards);
   const materials = useMemo(() => {
     const finish = finishes[config.finish];
     const repeats = faceRepeats(part.size, textures?.meters ?? [1, 1]);
     return repeats.map(([u, v]) => {
       const material = new MeshStandardMaterial({
-        color: shell ? colors[config.color].hex : part.kind === 'board' ? tooSmall ? '#c16f6b' : '#b5b0a6' : part.kind === 'glass' ? '#344445' : part.kind === 'wood' ? '#111312' : '#202221',
+        color: shell ? colors[config.color].hex : part.kind === 'board' ? tooSmall ? '#c16f6b' : '#b5b0a6' : part.kind === 'glass' ? '#344445' : part.kind === 'wood' || part.kind === 'vent' ? '#111312' : '#202221',
         roughness: shell ? finish.roughness : part.kind === 'glass' ? 0.12 : 0.85,
         metalness: shell ? finish.metalness : part.kind === 'glass' ? 0.55 : part.kind === 'insert' ? 0.5 : 0,
         emissive: part.kind === 'board' && tooSmall ? '#512222' : '#000000', emissiveIntensity: 0.25,
@@ -36,7 +36,7 @@ function Part({ part, config, textures, boards, tooSmall }: {part: BoxPart; conf
     });
   }, [part, config.finish, config.color, shell, textures, tooSmall]);
   useEffect(() => () => materials.forEach(m => { m.map?.dispose(); m.normalMap?.dispose(); m.roughnessMap?.dispose(); m.dispose(); }), [materials]);
-  const target = part.kind === 'glass' ? 0.25 : boards && shell && part.position[0] < 0 ? 0.12 : 1;
+  const target = part.kind === 'glass' ? 0.25 : boards && part.kind === 'shell' && part.position[0] < 0 ? 0.12 : 1;
   useEffect(() => { invalidate(); }, [target, invalidate]);
   useFrame((_, delta) => {
     for (const m of materials) {
@@ -108,8 +108,8 @@ function CameraRig({ options, height, width, glass, inRoom }: {options: SceneOpt
 }
 
 function SceneContent({ data, config, options, room }: {data: KariConstruction; config: EnclosureConfig; options: SceneOptions; room?: RoomPreview}) {
-  const fullWidth = config.width + (config.shelf ? config.shelfExtension * (config.shelfSide === 'both' ? 2 : 1) : 0);
-  const fullDepth = config.depth + (config.shelf ? config.shelfProjection : 0);
+  const fullWidth = config.width + (config.profile === 'portal' ? 2 * config.plinthExtension : config.shelf ? config.shelfExtension * (config.shelfSide === 'both' ? 2 : 1) : 0);
+  const fullDepth = config.depth + (config.profile === 'portal' ? config.portalProjection + config.plinthProjection : config.shelf ? config.shelfProjection : 0);
   const layout = room ? roomLayout(room.area, room.placement, fullWidth, fullDepth) : null;
   const geometry = useMemo(() => calculateGeometry(data, config), [data, config]);
   const textures = useSurfaceTextures(config.finish);

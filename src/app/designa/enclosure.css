@@ -30,6 +30,11 @@
 .profile-choices svg{height:72px;width:65px;fill:none;stroke:currentColor;stroke-width:1.5}
 .profile-choices button[aria-pressed=true] svg{color:var(--fire)}
 .profile-choices span{font-size:.7rem;color:var(--muted)}
+.profile-choices .portal-choice{grid-column:1/-1;grid-template-columns:64px 1fr;justify-items:start;text-align:left;align-items:center;column-gap:16px}
+.profile-choices .portal-choice svg{grid-row:1/3}
+.profile-choices .portal-choice span{font-size:.875rem;line-height:1.5}
+.enclosure-panel .dimension-control>label,.enclosure-panel .control-help{font-size:.875rem}
+.enclosure-panel>fieldset+fieldset{padding-top:22px;border-top:1px solid var(--line)}
 .module-options{padding:4px 0 0 14px;border-left:1px solid var(--line);margin-top:16px}
 .control-label{font-size:.8rem;font-weight:600;margin:18px 0 10px}
 .module-help{margin:12px 0 0}

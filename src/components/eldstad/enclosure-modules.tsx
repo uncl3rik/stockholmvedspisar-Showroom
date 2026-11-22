@@ -17,14 +17,26 @@ export function MeasureControl({ id, label, value, min, max, onChange }: {id:str
   </div></div>;
 }
 type Props = {config:EnclosureConfig; onChange:(patch:Partial<EnclosureConfig>)=>void};
-const detailLabels: Record<DetailDimension,string> = {shoulderInset:'Indrag per sida',shelfExtension:'Utstick åt sidan',shelfProjection:'Djup framför omramningen',shelfThickness:'Hyllans tjocklek',woodWidth:'Öppningens bredd',woodHeight:'Öppningens höjd',woodDivisions:'Mellanplan'};
+const detailLabels: Record<DetailDimension,string> = {shoulderInset:'Indrag per sida',shelfExtension:'Utstick åt sidan',shelfProjection:'Djup framför omramningen',shelfThickness:'Hyllans tjocklek',woodWidth:'Öppningens bredd',woodHeight:'Öppningens höjd',woodDivisions:'Mellanplan',lintelHeight:'Överstyckets höjd',portalProjection:'Portal framför grundkroppen',upperRecess:'Överdel bakom grundkroppen',plinthProjection:'Sockel framför portalen',plinthExtension:'Sockelutstick per sida'};
 function DetailControl({name,config,onChange}:Props & {name:DetailDimension}) {
   return <MeasureControl id={'detail-'+name} label={detailLabels[name]} value={config[name]} {...detailLimits[name]} onChange={value=>onChange({[name]:value})}/>;
 }
-export function ProfileControls({config,onChange}:Props) {
-  return <fieldset><legend>Omramningens form</legend><div className="profile-choices">{(['straight','stepped'] as const).map(profile=><button type="button" key={profile} aria-pressed={config.profile===profile} onClick={()=>onChange({profile})}>
+export function ProfileControls({config,onChange,portalAvailable = true}:Props & {portalAvailable?:boolean}) {
+  return <fieldset><legend>Välj grundmodell</legend><div className="profile-choices">
+    {portalAvailable && <button type="button" className="portal-choice" aria-pressed={config.profile==='portal'} onClick={()=>onChange({profile:'portal'})}>
+      <svg viewBox="0 0 72 80" aria-hidden="true"><path d="M14 35V7H58V35M9 70V35H63V70M19 70V47H53V70M5 70H67V77H5ZM25 74H47"/><path d="M23 68V51H49V68Z"/></svg>
+      <strong>{profileLabels.portal}</strong><span>Markerad ram, indragen överdel och sammanhängande sockel.</span>
+    </button>}
+    {(['straight','stepped'] as const).map(profile=><button type="button" key={profile} aria-pressed={config.profile===profile} onClick={()=>onChange({profile})}>
     <svg viewBox="0 0 72 80" aria-hidden="true"><path d={profile==='straight'?'M14 72V8H58V72Z':'M10 72V39H22V8H50V39H62V72Z'}/><path d="M24 63V47H48V63Z"/></svg><strong>{profileLabels[profile]}</strong><span>{profile==='straight'?'En sammanhållen volym':'Smalare överdel'}</span>
-  </button>)}</div>{config.profile==='stepped'&&<DetailControl name="shoulderInset" config={config} onChange={onChange}/>}<p className="control-help module-help">Alla mått kan ändras. Insatsen behåller sina proportioner.</p></fieldset>;
+  </button>)}</div>{config.profile==='stepped'&&<DetailControl name="shoulderInset" config={config} onChange={onChange}/>}<p className="control-help module-help">{config.profile==='portal' ? 'Portalens sidor är lika breda. Sockeln och överdelen följer bredden när du ändrar grundkroppen.' : 'Välj en grundform och anpassa måtten. Insatsen behåller sin storlek.'}</p></fieldset>;
+}
+export function PortalControls({config,onChange}:Props) {
+  return <fieldset><legend>Portalens djup och detaljer</legend>
+    <p className="control-help">Portalens framsprång och överdelens indrag mäts från grundkroppens framsida. Sockelns extra djup mäts från portalen.</p>
+    {(['lintelHeight','portalProjection','upperRecess','plinthProjection','plinthExtension'] as const).map(name=><DetailControl key={name} name={name} config={config} onChange={onChange}/>)}
+    <p className="control-help module-help">Sockeln har ett schematiskt ventilationsgaller. Gallrets verkliga mått och placering bestäms för vald insats.</p>
+  </fieldset>;
 }
 export function ShelfControls({config,onChange}:Props) {
   return <fieldset><legend>Hylla / bänk</legend><div className="editor-choices">{[false,true].map(shelf=><button type="button" key={String(shelf)} aria-pressed={config.shelf===shelf} onClick={()=>onChange({shelf})}>{shelf?'Lägg till':'Ingen'}</button>)}</div>{config.shelf&&<div className="module-options">

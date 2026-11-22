@@ -11,7 +11,7 @@ import { calculateGeometry, dimensionLimits, type EnclosureDimensions } from '@/
 import { colors, finishes, enclosureSummary, readEnclosure, updateEnclosure, visualPreferences, type EnclosureConfig } from '@/lib/eldstad/configuration';
 import { Arrow } from '../ui-icons';
 import EnclosureViewer from './enclosure-viewer';
-import { MeasureControl, ProfileControls, ShelfControls, WoodControls } from './enclosure-modules';
+import { MeasureControl, ProfileControls, PortalControls, ShelfControls, WoodControls } from './enclosure-modules';
 
 const dimensionLabels: Record<keyof EnclosureDimensions, string> = { width: 'Bredd', height: 'Höjd', depth: 'Djup', plinth: 'Sockelhöjd' };
 
@@ -32,7 +32,7 @@ export default function EnclosureEditor({ modelSlug, variantId, variantName, dat
   const [adjustment, setAdjustment] = useState('');
   const update = (patch: Partial<EnclosureConfig>) => {
     if (!config) return;
-    const {config:next,adjusted} = updateEnclosure(data,config,patch);
+    const {config:next,adjusted} = updateEnclosure(data,config,patch.profile === 'portal' && config.profile !== 'portal' ? {...patch, plinth: Math.max(240, config.plinth), finish: 'puts', color: 'sand'} : patch);
     if (!next) return;
     setAdjustment(adjusted.length ? 'För att ge plats har vi anpassat '+adjusted.map(key=>dimensionLabels[key].toLowerCase()+' till '+next[key]+' mm').join(', ')+'.' : '');
     setConfig(next);
@@ -53,16 +53,22 @@ export default function EnclosureEditor({ modelSlug, variantId, variantName, dat
           <div className="enclosure-notice room-guidance" role="status"><strong>Effekt och rumsyta</strong><p>{powerGuidance(area, power)}</p></div>
         </>}
         {!roomStep && config && <>
-          <fieldset><legend>Omramningens yttermått</legend><p className="control-help">Dra i reglagen eller skriv ett mått i millimeter. Höjden mäts från golvet.</p>{(Object.keys(dimensionLabels) as (keyof EnclosureDimensions)[]).map(name => <MeasureControl key={name} id={'dimension-'+name} label={dimensionLabels[name]} value={config[name]} {...dimensionLimits[name]} min={name === 'plinth' ? dimensionLimits.plinth.min : Math.max(dimensionLimits[name].min, geometry?.requiredMm?.[name] ?? 0)} onChange={n => update({[name]: n})}/>)}</fieldset>
+          <ProfileControls config={config} onChange={update} portalAvailable={!data.tunnel && !data.builtInWoodCompartment}/>
+          <fieldset><legend>{config.profile === 'portal' ? 'Grundkroppens mått' : 'Omramningens yttermått'}</legend><p className="control-help">Dra i reglagen eller skriv ett mått i millimeter. Höjden mäts från golvet.</p>{(Object.keys(dimensionLabels) as (keyof EnclosureDimensions)[]).map(name => <MeasureControl key={name} id={'dimension-'+name} label={dimensionLabels[name]} value={config[name]} {...dimensionLimits[name]} min={name === 'plinth' ? (config.profile === 'portal' ? 160 : dimensionLimits.plinth.min) : Math.max(dimensionLimits[name].min, geometry?.requiredMm?.[name] ?? 0)} onChange={n => update({[name]: n})}/>)}</fieldset>
           <p className="measure-feedback" role="status">{adjustment}</p>
-          <details className="design-options"><summary>Form och glas</summary>
-          <ProfileControls config={config} onChange={update}/>
+          {config.profile === 'portal' && <>
+            <p className="control-help module-help">Totalt inklusive sockel: {config.width + 2 * config.plinthExtension} mm brett och {config.depth + config.portalProjection + config.plinthProjection} mm djupt. Portalens sidostycken: {((config.width - (data.dimensionsMm?.width ?? 0) - 2 * (data.fireboard?.thicknessMm ?? 50)) / 2).toLocaleString('sv-SE')} mm vardera.</p>
+            <details className="design-options" open><summary>Portal och sockel</summary><PortalControls config={config} onChange={update}/></details>
+          </>}
+          {config.profile === 'portal' ? <p className="control-help module-help">Grundmodellen har frontglas och integrerad sockel. Välj Rak eller Avtrappad för sidoglas, separat hylla och vedfack.</p> : <>
+          <details className="design-options"><summary>Glasutförande</summary>
           <fieldset><legend>Glasutförande</legend>{data.sideGlazing ? <><div className="editor-choices">{(['front','side','both'] as const).map(value => <button type="button" key={value} aria-pressed={value === 'side' ? config.glazing === 'left' || config.glazing === 'right' : config.glazing === value} onClick={() => update({glazing:value === 'side' ? 'right' : value})}>{{front:'Framsida',side:'Framsida + en sida',both:'Framsida + båda sidor'}[value]}</button>)}</div>{(config.glazing === 'left' || config.glazing === 'right') && <><p className="control-help">Välj sida, sett framifrån.</p><div className="editor-choices">{(['left','right'] as const).map(value => <button type="button" key={value} aria-pressed={config.glazing === value} onClick={() => update({glazing:value})}>{value === 'left' ? 'Vänster' : 'Höger'}</button>)}</div></>}</> : <p className="control-help">Frontglas. Den stående insatsen har täckta sidor.</p>}</fieldset>
           </details>
           <details className="design-options"><summary>Hylla och vedfack</summary>
           <ShelfControls config={config} onChange={update}/>
           <WoodControls config={config} onChange={update} builtIn={data.builtInWoodCompartment}/>
           </details>
+          </>}
           <details className="design-options"><summary>Ytskikt och kulör</summary>
           <fieldset><legend>Ytskikt</legend><div className="editor-choices editor-finishes">{(Object.keys(finishes) as (keyof typeof finishes)[]).map(value => <button type="button" key={value} aria-pressed={config.finish === value} onClick={() => update({finish:value})}>{finishes[value].label}</button>)}</div></fieldset>
           <fieldset><legend>Kulör</legend><div className="editor-choices">{(Object.keys(colors) as (keyof typeof colors)[]).map(value => <button type="button" className="editor-swatch" key={value} aria-pressed={config.color === value} onClick={() => update({color:value})}><span style={{background:colors[value].hex}}/>{colors[value].label}</button>)}</div></fieldset>

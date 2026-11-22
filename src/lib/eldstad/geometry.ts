@@ -16,7 +16,7 @@ export function normalizeWood(data: KariConstruction, glazing: InsertGlazing, wo
   return !data.builtInWoodCompartment && (wood === 'left' || wood === 'right') && glazing !== 'both' && glazing !== wood ? wood : 'none';
 }
 export type GeometryOptions = EnclosureDimensions & Partial<DetailSettings> & { shelf: boolean; wood: WoodCompartment; glazing?: InsertGlazing };
-export type BoxPart = { id: string; size: [number, number, number]; position: [number, number, number]; kind: 'shell' | 'board' | 'insert' | 'glass' | 'wood' };
+export type BoxPart = { id: string; size: [number, number, number]; position: [number, number, number]; kind: 'shell' | 'board' | 'insert' | 'glass' | 'wood' | 'vent' };
 // TODO: verifiera mot vald tillverkares monteringsanvisning. Visualisation fallback, NOT a requirement.
 export const UNVERIFIED_FIREBOARD_MM = 50;
 export const clampDimension = (value: number, key: keyof EnclosureDimensions) => Math.max(dimensionLimits[key].min, Math.min(dimensionLimits[key].max, Math.round(value)));
@@ -35,11 +35,13 @@ export function calculateGeometry(data: KariConstruction, options: GeometryOptio
   const warnings: string[] = [];
   const d = data.dimensionsMm;
   if (!d) return { parts, warnings: ['Mått under verifiering'], missing: true, tooSmall: false, requiredMm: null };
-  const { width: w, height: h, depth: depth, plinth: base } = options;
-  const t = data.fireboard?.thicknessMm ?? UNVERIFIED_FIREBOARD_MM;
-  const glazing = normalizeGlazing(data, options.glazing);
-  const wood = normalizeWood(data, glazing, options.wood);
   const detail = normalizeDetails(options);
+  const portal = detail.profile === 'portal' && !data.tunnel && !data.builtInWoodCompartment;
+  const { width: w, height: h, depth: depth } = options;
+  const base = portal ? Math.max(160, options.plinth) : options.plinth;
+  const t = data.fireboard?.thicknessMm ?? UNVERIFIED_FIREBOARD_MM;
+  const glazing = normalizeGlazing(data, portal ? 'front' : options.glazing);
+  const wood = portal ? 'none' : normalizeWood(data, glazing, options.wood);
   const frontRecess = 12;
   const bay = wood === 'none' ? 0 : detail.woodWidth + 2 * t;
   const nicheBottom = options.shelf && detail.shelfLevel === 'below' ? Math.max(t, base, detail.shelfThickness) : t;
@@ -47,6 +49,12 @@ export function calculateGeometry(data: KariConstruction, options: GeometryOptio
   const upperShelfBase = Math.max(base + d.height + 2 * t, nicheTop);
   const shoulder = Math.max(base + d.height + 2 * t + 120, nicheTop);
   const requiredMm = { width: Math.max(d.width + 2 * t + bay, data.minimumEnclosureMm?.width ?? 0), height: Math.max(base + d.height + 2 * t, options.shelf && detail.shelfLevel === 'above' ? upperShelfBase + detail.shelfThickness : 0, nicheTop, detail.profile === 'stepped' ? shoulder + 200 : 0, data.minimumEnclosureMm?.height ?? 0), depth: Math.max(d.depth + frontRecess + (data.tunnel ? 0 : t), data.minimumEnclosureMm?.depth ?? 0) };
+  if (portal) {
+    requiredMm.width = Math.max(requiredMm.width, d.width + 2 * t + 200);
+    requiredMm.height = Math.max(requiredMm.height, base + d.height + 2 * t + detail.lintelHeight + 200);
+    // Keep the upper volume deep enough for a visible body behind the depth step.
+    requiredMm.depth = Math.max(requiredMm.depth, detail.upperRecess + 200);
+  }
   if (w < requiredMm.width) warnings.push('Omramningen är för smal för insatsen och valda skikten.');
   if (h < requiredMm.height) warnings.push('Omramningen är för låg för insatsen och sockeln.');
   if (depth < requiredMm.depth) warnings.push('Omramningen är för grund för insatsen.');
@@ -99,12 +107,37 @@ export function calculateGeometry(data: KariConstruction, options: GeometryOptio
       add(id + '-divider-' + i, 'shell', size - 2 * wall, 25, depth - wall, center, nicheBottom + nicheH * i / (detail.woodDivisions + 1), wall / 2);
     }
   };
-  if (glassSides.left) openSide('left', 'shell', left, -w / 2 + left / 2, 0, h);
-  else side('left', left, -w / 2 + left / 2, wood === 'left');
-  if (glassSides.right) openSide('right', 'shell', right, w / 2 - right / 2, 0, h);
-  else side('right', right, w / 2 - right / 2, wood === 'right');
-  add('plinth', 'shell', openingW, base, depth, x, base / 2);
-  add('top', 'shell', openingW, h - base - openingH, depth, x, (h + base + openingH) / 2);
+  if (portal) {
+    const portalTop = base + openingH + detail.lintelHeight;
+    const portalDepth = depth + detail.portalProjection;
+    const portalZ = detail.portalProjection / 2;
+    // Side pieces, lintel and upper volume meet at shared planes; no overlapping faces.
+    rawAdd('portal-left', 'shell', left, openingH + detail.lintelHeight, portalDepth, -w / 2 + left / 2, (base + portalTop) / 2, portalZ);
+    rawAdd('portal-right', 'shell', right, openingH + detail.lintelHeight, portalDepth, w / 2 - right / 2, (base + portalTop) / 2, portalZ);
+    rawAdd('portal-lintel', 'shell', openingW, detail.lintelHeight, portalDepth, 0, portalTop - detail.lintelHeight / 2, portalZ);
+    rawAdd('portal-upper', 'shell', w, h - portalTop, depth - detail.upperRecess, 0, (portalTop + h) / 2, -detail.upperRecess / 2);
+    const baseWidth = w + 2 * detail.plinthExtension;
+    const baseDepth = portalDepth + detail.plinthProjection;
+    const baseZ = (detail.portalProjection + detail.plinthProjection) / 2;
+    const baseFront = depth / 2 + detail.portalProjection + detail.plinthProjection;
+    const ventWidth = Math.min(d.width * 0.75, baseWidth - 200);
+    const ventHeight = Math.min(60, base * 0.25);
+    const rim = (base - ventHeight) / 2;
+    // A real recess in the front skin, with a dark backing and horizontal grille bars.
+    rawAdd('portal-base-core', 'shell', baseWidth, base, baseDepth - 30, 0, base / 2, baseZ - 15);
+    rawAdd('portal-base-bottom', 'shell', baseWidth, rim, 30, 0, rim / 2, baseFront - 15);
+    rawAdd('portal-base-top', 'shell', baseWidth, rim, 30, 0, base - rim / 2, baseFront - 15);
+    for (const sign of [-1, 1]) rawAdd('portal-base-side-' + sign, 'shell', (baseWidth - ventWidth) / 2, ventHeight, 30, sign * (baseWidth + ventWidth) / 4, base / 2, baseFront - 15);
+    rawAdd('portal-vent-back', 'vent', ventWidth, ventHeight, 3, 0, base / 2, baseFront - 28);
+    for (let i = 0; i < 3; i++) rawAdd('portal-vent-bar-' + i, 'vent', ventWidth, 3, 12, 0, rim + ventHeight * (i + 1) / 4, baseFront - 12);
+  } else {
+    if (glassSides.left) openSide('left', 'shell', left, -w / 2 + left / 2, 0, h);
+    else side('left', left, -w / 2 + left / 2, wood === 'left');
+    if (glassSides.right) openSide('right', 'shell', right, w / 2 - right / 2, 0, h);
+    else side('right', right, w / 2 - right / 2, wood === 'right');
+    add('plinth', 'shell', openingW, base, depth, x, base / 2);
+    add('top', 'shell', openingW, h - base - openingH, depth, x, (h + base + openingH) / 2);
+  }
   if (glassSides.left) openSide('board-left', 'board', t, x - (d.width + t) / 2, base, base + openingH);
   else add('board-left', 'board', t, openingH, depth, x - (d.width + t) / 2, openingY);
   if (glassSides.right) openSide('board-right', 'board', t, x + (d.width + t) / 2, base, base + openingH);
@@ -125,7 +158,7 @@ export function calculateGeometry(data: KariConstruction, options: GeometryOptio
   if (glassSides.right) add('glass-right', 'glass', 4, glassH, d.depth - 40, x + d.width / 2 + 3, glassY, bodyZ);
   if (data.tunnel) add('glass-back', 'glass', d.width * 0.85, glassH, 4, x, glassY, front - d.depth - 3);
   if (data.builtInWoodCompartment) add('integrated-wood', 'wood', d.width * 0.85, woodH * 0.8, 5, x, base + t + woodH / 2, front + 3);
-  if (options.shelf) {
+  if (options.shelf && !portal) {
     const leftExtension = detail.shelfSide !== 'right' ? detail.shelfExtension : 0;
     const rightExtension = detail.shelfSide !== 'left' ? detail.shelfExtension : 0;
     const shelfY = detail.shelfLevel === 'above' ? upperShelfBase + detail.shelfThickness / 2 : Math.max(detail.shelfThickness / 2, base - detail.shelfThickness / 2);

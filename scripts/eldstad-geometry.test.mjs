@@ -330,3 +330,55 @@ test('broken storage and external or unknown designs are ignored',()=>{
  for(const href of ['https://example.com/designa?modell=kari','/designa?modell=unknown','javascript:alert(1)',null])assert.equal(draftFromHref(href),null);
 });
 
+
+test('portal keeps symmetric sides, recessed upper body and an integrated vented base', () => {
+  const config = updateEnclosure(conturaConstruction, readEnclosure(conturaConstruction, {}), {profile:'portal', width:1200, plinth:240, portalProjection:100, upperRecess:70, plinthProjection:60, plinthExtension:50}).config;
+  const geometry = calculateGeometry(conturaConstruction, config);
+  assert.equal(geometry.tooSmall, false);
+  const part = id => geometry.parts.find(p => p.id === id);
+  const front = p => (p.position[2] + p.size[2] / 2) * 1000;
+  assert.deepEqual(plain(part('portal-left').size), plain(part('portal-right').size));
+  assert.equal(part('portal-left').position[0], -part('portal-right').position[0]);
+  assert.ok(Math.abs(front(part('portal-lintel')) - front(part('portal-upper')) - 170) < 1e-8);
+  assert.ok(Math.abs(front(part('portal-base-top')) - front(part('portal-lintel')) - 60) < 1e-8);
+  assert.equal(part('portal-base-top').size[0], 1.3);
+  const vent = part('portal-vent-back');
+  // No opaque shell can cover the centre of the grille opening in front of its backing.
+  assert.ok(geometry.parts.filter(p => p.kind === 'shell' && front(p) > front(vent)).every(p => ![0,1].every(axis => Math.abs(p.position[axis] - vent.position[axis]) < p.size[axis] / 2 - 1e-8)));
+  assert.deepEqual(plain(part('insert').size), [.735,.53,.365]);
+  assert.equal(geometry.parts.some(p=>p.id==='shelf'), false);
+});
+
+test('portal details survive step links, local saved designs and compact contact drafts', () => {
+  const config = updateEnclosure(conturaConstruction, readEnclosure(conturaConstruction, {}), {profile:'portal', lintelHeight:230, portalProjection:110, upperRecess:90, plinthProjection:130, plinthExtension:75}).config;
+  const prefs = visualPreferences(config);
+  for (const step of ['utforande','rum']) {
+    const href = designHref(step,conturaModel.slug,conturaVariant.id,prefs);
+    const resolved = resolveDesign(Object.fromEntries(new URL(href,'https://example.com').searchParams),[conturaModel],[conturaVariant]);
+    assert.deepEqual(plain(readEnclosure(conturaConstruction,designPreferences(resolved.design))),plain(config));
+    assert.deepEqual(plain(readEnclosure(conturaConstruction,Object.fromEntries(new URL(draftFromHref(href).href,'https://example.com').searchParams))),plain(config));
+  }
+  const contact = new URL(draftContactHref(conturaModel.slug,conturaVariant.id,prefs),'https://example.com');
+  assert.deepEqual(plain(readEnclosure(conturaConstruction,decodeDraft(contact.searchParams.get('utkast')))),plain(config));
+  const legacy = JSON.parse(encodeDraft(conturaModel.slug,conturaVariant.id,{})).slice(0,17);
+  assert.equal(readEnclosure(conturaConstruction,decodeDraft(JSON.stringify(legacy))).profile,'straight');
+});
+
+test('portal bounds fit at extremes, enforce front glass and keep unsupported inserts on existing profiles', () => {
+  for (const data of [conturaConstruction,i1Construction,normal]) for (const high of [false,true]) {
+    const limits = {...detailDefaults};
+    Object.assign(limits, high ? {lintelHeight:300, portalProjection:160, upperRecess:160, plinthProjection:180, plinthExtension:150} : {lintelHeight:100,portalProjection:40,upperRecess:0,plinthProjection:20,plinthExtension:0});
+    const config = updateEnclosure(data,readEnclosure(data,{}),{...limits,profile:'portal',width:900,height:1200,depth:450,plinth:0,glazing:'both',wood:'left',shelf:true}).config;
+    assert.equal(config.glazing,'front');
+    assert.equal(config.wood,'none');
+    assert.equal(config.shelf,false);
+    assert.equal(config.plinth,160);
+    const geometry = calculateGeometry(data,config);
+    assert.equal(geometry.tooSmall,false);
+    assert.ok(geometry.parts.every(p=>p.size.every(n=>Number.isFinite(n)&&n>0)));
+    assert.ok(geometry.parts.find(p=>p.id==='portal-upper').size[1] >= .2 - 1e-9);
+  }
+  for (const id of ['variant-retailer-5067','variant-retailer-5189']) assert.equal(readEnclosure(kariConstruction[id],{profil:'portal.160'}).profile,'straight');
+  const invalid=readEnclosure(conturaConstruction,{profil:'portal.160',portalm:'9999.1.9999.1.9999'});
+  assert.deepEqual([invalid.lintelHeight,invalid.portalProjection,invalid.upperRecess,invalid.plinthProjection,invalid.plinthExtension],[300,40,160,20,150]);
+});
