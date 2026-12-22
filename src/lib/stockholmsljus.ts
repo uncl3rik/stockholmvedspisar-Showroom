@@ -1,4 +1,5 @@
-// Inlined in the head to choose the right light before the first paint.
+// Bundle the inline script with the layout. Serverless runtimes lack the source tree.
+export const lightScript = String.raw`
 (() => {
 const LAT = 59.3293, LON = 18.0686; // Stockholm
 
@@ -53,3 +54,4 @@ function ljuslage(datum = new Date()) {
   setInterval(update, 5 * 60 * 1000);
   update();
 })();
+`;

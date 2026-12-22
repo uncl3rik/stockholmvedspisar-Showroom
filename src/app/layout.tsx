@@ -5,7 +5,7 @@ import { Logo } from '@/components/guide/icons';
 import { siteCreator, siteUrl } from '@/lib/site';
 import { contactEmail, contactHref } from '@/lib/contact';
 import { brands } from '@/lib/guide-data';
-import { readFileSync } from 'node:fs';
+import { lightScript } from '@/lib/stockholmsljus';
 import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/fraunces/full-italic.css';
 import '@fontsource/ibm-plex-sans/latin-400.css';
@@ -16,8 +16,6 @@ import './globals.css';
 import './shop-theme.css';
 import './levande-varme.css';
 import './guide.css';
-
-const lightScript=readFileSync(process.cwd()+'/src/lib/stockholmsljus.js','utf8');
 
 export const metadata:Metadata={
   metadataBase:new URL(siteUrl),

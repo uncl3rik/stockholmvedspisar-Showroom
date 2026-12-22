@@ -8,6 +8,7 @@ import { ingest, overview } from './catalog/database.mjs';
 import { publicMedia } from './catalog/media.mjs';
 import { readFile } from 'node:fs/promises';
 import { inspiration } from '../src/lib/inspiration.ts';
+import { lightScript } from '../src/lib/stockholmsljus.ts';
 import selection from '../catalog/media.json' with {type:'json'};
 
 test('mått kräver uttryckliga enheter och normaliseras utan avrundning till heltal', () => {
@@ -153,11 +154,10 @@ test('mått och effekter visas med svensk gruppering och decimaler', () => {
   assert.equal(power({powerRange:'4–7 kW'}),'4–7 kW');
 });
 
-async function lightPage(localStorage) {
-  const source=await readFile(new URL('../src/lib/stockholmsljus.js',import.meta.url),'utf8');
+function lightPage(localStorage) {
   const dataset={}, events={};
   let time='2026-06-21T10:00Z', refresh;
-  runInNewContext(source,{
+  runInNewContext(lightScript,{
     Date:class extends Date { constructor(){super(time)} },
     document:{documentElement:{dataset}},localStorage,
     window:{addEventListener:(name,fn)=>{events[name]=fn}},
@@ -166,9 +166,9 @@ async function lightPage(localStorage) {
   return {dataset, events, at(utc){time=utc;refresh();return dataset.ljus}};
 }
 
-test('Stockholmsljuset följer solen, minns valt läge och kan återgå till automatik',async()=>{
+test('Stockholmsljuset följer solen, minns valt läge och kan återgå till automatik',()=>{
   const storage=new Map([['ljus','ogiltigt']]);
-  const page=await lightPage({
+  const page=lightPage({
     getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)
   });
   assert.deepEqual(page.dataset,{ljus:'dag',ljusval:'auto'});
@@ -186,8 +186,8 @@ test('Stockholmsljuset följer solen, minns valt läge och kan återgå till aut
   assert.deepEqual(page.dataset,{ljus:'natt',ljusval:'auto'});
 });
 
-test('ljusläget går att ändra även när lokal lagring är spärrad',async()=>{
-  const page=await lightPage(undefined);
+test('ljusläget går att ändra även när lokal lagring är spärrad',()=>{
+  const page=lightPage(undefined);
   assert.equal(page.dataset.ljus,'dag');
   page.events['sv:ljus']({detail:'natt'});
   assert.equal(page.dataset.ljus,'natt');
