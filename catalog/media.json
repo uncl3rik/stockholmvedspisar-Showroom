@@ -1,0 +1,740 @@
+[
+  {
+    "variant": "aduro:50553",
+    "slug": "aduro-15-2",
+    "scene": {
+      "file": "skargard-med-bred-kamin.webp",
+      "title": "Sommar i skärgården",
+      "theme": "Vid vattnet",
+      "alt": "Bred svart kamin med vedfack vid ett öppet fönster mot skärgården.",
+      "copy": "Ljuset från fönstret stryker längs den breda luckan. Ljust trä och en kruka fångar upp färgerna utanför.",
+      "position": 0,
+      "review": "approved"
+    },
+    "rights": "pending"
+  },
+  {
+    "variant": "jotul:B30054879",
+    "slug": "jotul-f-602-eco",
+    "scene": {
+      "file": "fjallstuga-gjutjarnskamin.webp",
+      "title": "Skymning i fjällstugan",
+      "theme": "Fjällstuga",
+      "alt": "Liten gjutjärnskamin med mönstrad sida framför ett snöigt fjällandskap.",
+      "copy": "En smal front lämnar mer vägg fri. Från sidan blir gjutjärnets mönster en del av rummets uttryck.",
+      "position": 1,
+      "review": "approved"
+    },
+    "rights": "pending"
+  },
+  {
+    "variant": "contura:contura-110",
+    "slug": "contura-110",
+    "scene": {
+      "file": "liten-kamin-sekelskifte.webp",
+      "title": "Ett hörn i sekelskiftesvåningen",
+      "theme": "Stadsvåning",
+      "alt": "Liten svart kamin mot en ljus murstock i ett rum med fiskbensparkett.",
+      "copy": "Den ljusa murstocken ramar in en kompakt kamin. Eken i golvet mjukar upp kontrasten mellan svart och vitt.",
+      "position": 2,
+      "review": "approved"
+    },
+    "rights": "pending"
+  },
+  {
+    "variant": "kratki:norrtelje-4851",
+    "slug": "kratki-sven",
+    "scene": {
+      "file": "rund-kamin-sjohus.webp",
+      "title": "Utsikt över sjön",
+      "theme": "Vid vattnet",
+      "alt": "Hög rund kamin i ett ljust vardagsrum med utsikt mot vattnet.",
+      "copy": "Det runda svarta stålet bryter av mot rummets ljusa trä och de långa horisontella linjerna från sjön.",
+      "position": 3,
+      "review": "approved"
+    },
+    "rights": "display-only",
+    "evidence": "README.md · Content provenance · 2026-10-02",
+    "photos": [
+      [
+        "4862",
+        "Med tänd brasa"
+      ],
+      [
+        "4856",
+        "Framifrån"
+      ],
+      [
+        "4860",
+        "Ovanifrån"
+      ],
+      [
+        "4861",
+        "Öppen lucka"
+      ]
+    ]
+  },
+  {
+    "variant": "jotul:B21050608",
+    "slug": "jotul-f-105-ll",
+    "scene": {
+      "file": "lantkok-kamin-pa-ben.webp",
+      "title": "Morgon i lantköket",
+      "theme": "Lantkök",
+      "alt": "Svart kamin på höga ben i ett lantkök med blågrå skåpluckor.",
+      "copy": "Med höga ben syns golvet under kaminen. Det ger ett luftigare intryck i ett kök där många möbler redan möter golvet.",
+      "position": 4,
+      "review": "approved"
+    },
+    "rights": "pending"
+  },
+  {
+    "variant": "contura:contura-810-style",
+    "slug": "contura-810-style",
+    "scene": {
+      "file": "kamin-tegel-lashorna.webp",
+      "title": "Läshörnan i tegelvillan",
+      "theme": "Modern villa",
+      "alt": "Mörk fristående kamin i en läshörna med tegeldetaljer och terrakottagolv.",
+      "copy": "Teglets tunna skift lyfter fram kaminens rundade form. De varma tonerna återkommer i golvet.",
+      "position": 5,
+      "review": "approved"
+    },
+    "rights": "pending"
+  },
+  {
+    "variant": "aduro:50294",
+    "slug": "aduro-9-3",
+    "scene": {
+      "file": "pelarkamin-matplats.webp",
+      "title": "Eld vid matplatsen",
+      "theme": "Modern villa",
+      "alt": "Svart pelarkamin vid ett matbord i trä intill ett stort fönster.",
+      "copy": "En smal pelare lyfter elden närmare ögonhöjd för den som sitter vid bordet. Mörka stolsryggar tar upp kaminens färg.",
+      "position": 6,
+      "review": "approved"
+    },
+    "rights": "pending"
+  },
+  {
+    "variant": "kratki:norrtelje-5318",
+    "slug": "kratki-erik",
+    "scene": {
+      "file": "rund-kamin-stadsvaning.webp",
+      "title": "Höstljus i salongen",
+      "theme": "Stadsvåning",
+      "alt": "Cylindrisk svart kamin i en våning med höga fönster och parkett.",
+      "copy": "Väggens dämpade kulör låter elden stå för den starkaste färgen. En enkel cylinder ger ett lugnt avbrott i parkettens mönster.",
+      "position": 7,
+      "review": "approved"
+    },
+    "rights": "display-only",
+    "evidence": "README.md · Content provenance · 2026-10-02",
+    "photos": [
+      [
+        "4798",
+        "Med tänd brasa"
+      ],
+      [
+        "4801",
+        "Från sidan"
+      ],
+      [
+        "4802",
+        "Bakifrån"
+      ],
+      [
+        "4803",
+        "Öppen lucka"
+      ]
+    ]
+  },
+  {
+    "variant": "contura:contura-556-style",
+    "slug": "contura-556-style",
+    "scene": {
+      "file": "pelarkamin-fjallhus.webp",
+      "title": "Vinter vid skogsbrynet",
+      "theme": "Fjällstuga",
+      "alt": "Pelarkamin med sidoglas vid ett panoramafönster mot en snötäckt skog.",
+      "copy": "Glas åt flera håll gör elden synlig från olika sittplatser. Den smala foten lämnar mer av utsikten fri.",
+      "position": 8,
+      "review": "approved"
+    },
+    "rights": "pending"
+  },
+  {
+    "variant": "jotul:B21050458",
+    "slug": "jotul-f-305-b",
+    "scene": {
+      "file": "bred-kamin-kalksten.webp",
+      "title": "Kalksten vid kusten",
+      "theme": "Vid vattnet",
+      "alt": "Bred svart kamin på sockel i ett solbelyst rum med kalkstensgolv.",
+      "copy": "Det breda glaset ger en låg horisontell linje. Kalkstenens skiftningar blir tydliga när solen faller in från sidan.",
+      "position": 9,
+      "review": "approved"
+    },
+    "rights": "pending"
+  },
+  {
+    "slug": "morso-1412",
+    "variant": "morso:produkt/morso-1412",
+    "rights": "pending",
+    "scene": {
+      "file": "liten-gjutjarnskamin-torp.webp",
+      "title": "Vår i torpet",
+      "theme": "Skogsstuga",
+      "alt": "En liten gjutjärnskamin på grå skiffer intill ett spröjsat fönster med björkar utanför.",
+      "copy": "En låg kamin lämnar den putsade murstocken synlig. Ställ dig vid dörren så ser du om det är framsidan eller den mönstrade sidan som möter dig.",
+      "position": 10,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "nordpeis-me-pedestal",
+    "variant": "nordpeis:braskamin/me-pedestal",
+    "rights": "pending",
+    "scene": {
+      "file": "rund-eldstad-villa.webp",
+      "title": "En cirkel mot teglet",
+      "theme": "Modern villa",
+      "alt": "Svart kamin med rund front på en smal fot framför en vägg av gult tegel.",
+      "copy": "De raka tegelfogarna gör cirkeln extra tydlig. Den låga foten och fåtöljerna i rummet intill håller blicken nära golvet.",
+      "position": 11,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "contura-510-style",
+    "variant": "contura:contura-510-style",
+    "rights": "pending",
+    "scene": {
+      "file": "svart-kamin-betong.webp",
+      "title": "Skuggor över betong",
+      "theme": "Modern villa",
+      "alt": "Svart cylinderformad kamin framför en betongvägg med skuggor från träd.",
+      "copy": "Dagsljuset ritar mjuka skuggor på den gjutna väggen. När solen flyttar sig är den matta svarta formen fortfarande tydlig mot det grå.",
+      "position": 12,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "jotul-f-400-eco",
+    "variant": "jotul:B30058789",
+    "rights": "pending",
+    "scene": {
+      "file": "gjutjarnskamin-lantkok.webp",
+      "title": "Gröna luckor och gjutjärn",
+      "theme": "Lantkök",
+      "alt": "Gjutjärnskamin med välvt spröjs i ett kök med salviagröna skåp och stengolv.",
+      "copy": "Bågarna i kaminluckan ger ett mjukare uttryck än de raka köksluckorna. Från matbordet syns både elden och mönstret i järnet.",
+      "position": 13,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "aduro-22",
+    "variant": "aduro:50221",
+    "rights": "pending",
+    "scene": {
+      "file": "smal-braskamin-liten-stuga.webp",
+      "title": "Utsikt från kökssoffan",
+      "theme": "Skogsstuga",
+      "alt": "Smal svart kamin vid en fönsterbänk och ett rött fönster mot tallskogen.",
+      "copy": "Här ryms elden och utsikten i samma blick från bänken. Den röda fönsterkarmen plockar upp glöden i brasan.",
+      "position": 14,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "contura-856-style",
+    "variant": "contura:contura-856-style",
+    "rights": "pending",
+    "scene": {
+      "file": "sidoglas-vardagsrum.webp",
+      "title": "Mellan soffan och köket",
+      "theme": "Modern villa",
+      "alt": "Svart kamin med sidoglas vid öppningen mellan ett vardagsrum och ett upplyst kök.",
+      "copy": "Från soffan syns hela luckan. På väg in från köket får man en första glimt av elden genom det smala sidoglaset.",
+      "position": 15,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "jotul-f-105-b",
+    "variant": "jotul:B21050606",
+    "rights": "pending",
+    "scene": {
+      "file": "kompakt-kamin-vinterstuga.webp",
+      "title": "Blå timmen vid fönstret",
+      "theme": "Fjällstuga",
+      "alt": "Låg svart kamin med bred glaslucka intill en fönsterbänk med utsikt mot snöiga granar.",
+      "copy": "Med en låg sittplats kan en lågt placerad eld vara lätt att se. Prova blickhöjden från bänken och jämför med hur det ser ut från matbordet.",
+      "position": 16,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "josef-davidssons-vedspis-idun-nr-1",
+    "variant": "josef-davidssons:101931001",
+    "rights": "pending",
+    "scene": {
+      "file": "vedspis-kakel-lantkok.webp",
+      "title": "Under den putsade kåpan",
+      "theme": "Lantkök",
+      "alt": "Svart vedspis med kopparkittel under en vit spiskåpa i ett gult kök.",
+      "copy": "Den ljusa sockeln lyfter upp kokhällen i nivå med arbetsbänken. Kitteln och kopparpannan ger den svarta hällen sällskap.",
+      "position": 17,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "morso-2b-classic",
+    "variant": "morso:produkt/morso-2b-classic",
+    "rights": "pending",
+    "scene": {
+      "file": "hog-gjutjarnskamin-skogsstuga.webp",
+      "title": "Högt gjutjärn i timmerstugan",
+      "theme": "Skogsstuga",
+      "alt": "Hög smal gjutjärnskamin på ben vid en öppen dörr mot skogen.",
+      "copy": "En smal front kan dölja en lång kamin. Titta från sidan när du planerar vägen genom rummet, särskilt vid en dörr.",
+      "position": 18,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "jotul-f-163",
+    "variant": "jotul:B30023267",
+    "rights": "pending",
+    "scene": {
+      "file": "treben-kamin-salong.webp",
+      "title": "Dämpat rosa i fil",
+      "theme": "Stadsvåning",
+      "alt": "Svart kamin på tre ben framför en rosa vägg i en våning med höga dörrar.",
+      "copy": "Ben lämnar golvmönstret synligt och släpper fram väggfärgen under kaminen. Färgen fortsätter genom dörröppningen till nästa rum.",
+      "position": 19,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "contura-310",
+    "variant": "contura:contura-310",
+    "rights": "pending",
+    "scene": {
+      "file": "bred-kamin-vardagsrum.webp",
+      "title": "Låg eld vid havet",
+      "theme": "Vid vattnet",
+      "alt": "Bred svart kamin med vedfack vid ett fönster mot tallar och hav.",
+      "copy": "Med en låg soffa och en bred lucka följer blicken samma linje från brasan ut mot horisonten. Några ljusa vedträn syns i facket under elden.",
+      "position": 20,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "nordpeis-lisboa",
+    "variant": "nordpeis:murspis-eldstad/lisboa",
+    "rights": "pending",
+    "scene": {
+      "file": "smal-murspis-stadsvaning.webp",
+      "title": "Murspis under snedtak",
+      "theme": "Stadsvåning",
+      "alt": "Smal vit murspis med hörnglas i en vindsvåning med takkupa.",
+      "copy": "Det höga vita murverket följer rummets högsta del. Elden blir synlig från två håll där glaset viker runt hörnet.",
+      "position": 21,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "aduro-15-3",
+    "variant": "aduro:50554",
+    "rights": "pending",
+    "scene": {
+      "file": "vagghangd-kamin-kust.webp",
+      "title": "Fri golvyta vid klipporna",
+      "theme": "Vid vattnet",
+      "alt": "Bred vägghängd kamin mot sandfärgad puts i ett rum med utsikt över skärgården.",
+      "copy": "Skuggan under eldstaden gör mellanrummet till en del av formen. Det breda glaset följer linjen där berget möter vattnet.",
+      "position": 22,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "contura-51",
+    "variant": "contura:contura-51",
+    "rights": "pending",
+    "scene": {
+      "file": "gjutjarnskamin-rod-stuga.webp",
+      "title": "Vid dörren till äppelträden",
+      "theme": "Skogsstuga",
+      "alt": "Liten svart kamin på fyra ben i en röd stuga med grön dörr mot trädgården.",
+      "copy": "Fyra korta ben ger en stadig siluett. Mellan den gröna dörren och den röda panelen får den ljusa putsen rama in gjutjärnet.",
+      "position": 23,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "jotul-f-373-advance",
+    "variant": "jotul:B21061617",
+    "rights": "pending",
+    "scene": {
+      "file": "pelarkamin-hogt-tak.webp",
+      "title": "Hela vägen till nock",
+      "theme": "Modern villa",
+      "alt": "Svart pelarkamin framför en hög ljus vägg intill en glasad gavel mot björkar.",
+      "copy": "I ett rum med dubbel takhöjd blir rökröret en lång linje. Här fortsätter den från pelaren under brasan ända upp mot taket.",
+      "position": 24,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "josef-davidssons-smalspis-viking-30-toppansluten",
+    "variant": "josef-davidssons:100032001",
+    "rights": "pending",
+    "scene": {
+      "file": "smal-vedspis-koksbank.webp",
+      "title": "En smal plats i köket",
+      "theme": "Lantkök",
+      "alt": "Smal svart vedspis i en putsad nisch mellan två arbetsbänkar av sten.",
+      "copy": "Den lilla glasluckan ger en glimt av elden mitt i köksarbetet. De lodräta sidorna kring spisen bryter av mot bänkarnas långa linje.",
+      "position": 25,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "morso-6148",
+    "variant": "morso:produkt/morso-6148",
+    "rights": "pending",
+    "scene": {
+      "file": "lag-pelarkamin-atelje.webp",
+      "title": "Vid ateljéfönstret",
+      "theme": "Stadsvåning",
+      "alt": "Rundad kamin på låg pelare vid ett spröjsat ateljéfönster och ett staffli.",
+      "copy": "Fönstrets rutnät speglas i det böjda glaset. Den korta pelaren gör att man ser ett stycke av den ljusa väggen även under elden.",
+      "position": 26,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "aduro-23",
+    "variant": "aduro:50250",
+    "rights": "pending",
+    "scene": {
+      "file": "smal-djup-kamin-sommarstuga.webp",
+      "title": "Bland strandråg och sand",
+      "theme": "Vid vattnet",
+      "alt": "Smal, djup kamin i en sommarstuga med randig fönsterdyna och havsutsikt.",
+      "copy": "Sett från sidan är det kaminens djup som märks mest. Jämför hur långt olika modeller sticker ut innan du bestämmer var bänken ska stå.",
+      "position": 27,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "contura-520t-style",
+    "variant": "contura:contura-520t-style",
+    "rights": "pending",
+    "scene": {
+      "file": "taljsten-fjallutsikt.webp",
+      "title": "Täljsten i höstsol",
+      "theme": "Fjällstuga",
+      "alt": "Grå täljstenskamin mellan två fönster mot en fjällsjö och gula björkar.",
+      "copy": "Stenens ådring påminner om sluttningarna på andra sidan sjön. I sidoljus syns skillnaden mellan den matta stenen och den mörka luckan.",
+      "position": 28,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "jotul-f-520",
+    "variant": "jotul:B30049347",
+    "rights": "pending",
+    "scene": {
+      "file": "tre-glas-oppen-planlosning.webp",
+      "title": "Brasa från tre håll",
+      "theme": "Modern villa",
+      "alt": "Kantig svart kamin med glas på tre sidor mellan kök, matplats och vardagsrum.",
+      "copy": "Glaset fortsätter runt båda hörnen. Följ blicken från matbordet till soffan och se hur mycket av brasan som blir synlig från varje plats.",
+      "position": 29,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "nordpeis-davos-u",
+    "variant": "nordpeis:murspis-eldstad/davos-u",
+    "rights": "pending",
+    "scene": {
+      "file": "murspis-glas-vardagsrum.webp",
+      "title": "En murspis delar rummet",
+      "theme": "Modern villa",
+      "alt": "Vit murspis med glas runt tre sidor i ett öppet vardagsrum med stora fönster.",
+      "copy": "Det vita murpartiet delar av sittgruppen. Genom glaset går det ändå att se vidare till fönstren och grönskan på andra sidan.",
+      "position": 30,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "contura-810w-style",
+    "variant": "contura:contura-810w-style",
+    "rights": "pending",
+    "scene": {
+      "file": "vagghangd-kamin-salong.webp",
+      "title": "Ovanför parketten",
+      "theme": "Stadsvåning",
+      "alt": "Vägghängd svart kamin mot en blågrå vägg bredvid öppna pardörrar.",
+      "copy": "Väggens blågrå färg syns runt hela kaminen. Med fri sikt längs golvet fortsätter parkettens linjer in genom pardörrarna.",
+      "position": 31,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "aduro-9",
+    "variant": "aduro:50291",
+    "rights": "pending",
+    "scene": {
+      "file": "sidofonster-fritidshus.webp",
+      "title": "Kväll vid insjön",
+      "theme": "Vid vattnet",
+      "alt": "Rundad svart kamin med sidoglas och vedfack vid ett hörnfönster mot en sjö.",
+      "copy": "Från ena sidan syns brasan mot den solbelysta väggen, från den andra mot sjön. Ett par ljusa vedträn lyser upp facket under luckan.",
+      "position": 32,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "josef-davidssons-gjutjarnskamin-oden-6300",
+    "variant": "josef-davidssons:106300001",
+    "rights": "pending",
+    "scene": {
+      "file": "kamin-lantlig-matsal.webp",
+      "title": "Genom de gröna pardörrarna",
+      "theme": "Lantkök",
+      "alt": "Klassisk gjutjärnskamin sedd genom gröna dörrar med en ljus matplats intill.",
+      "copy": "Prova att se rummet från hallen. Här bildar de öppna dörrarna en ram runt både kaminen och matbordet.",
+      "position": 33,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "jotul-f-100-eco-2-ll",
+    "variant": "jotul:B30059879",
+    "rights": "pending",
+    "scene": {
+      "file": "sprojsad-kamin-vinter.webp",
+      "title": "Spröjs och gråsten",
+      "theme": "Fjällstuga",
+      "alt": "Låg gjutjärnskamin med välvda spröjs mot en mur av grov natursten.",
+      "copy": "De tunna bågarna i luckan syns tydligt när elden brinner. Intill det fyrkantiga fönstret får de ett eget mönster mot stenen.",
+      "position": 34,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "aduro-14",
+    "variant": "aduro:50541",
+    "rights": "pending",
+    "scene": {
+      "file": "svart-kamin-kakel.webp",
+      "title": "Gröna kakelplattor",
+      "theme": "Lantkök",
+      "alt": "Svart kamin med rak front mot en vägg av blankt mörkgrönt kakel i ett kök.",
+      "copy": "Kaklets ojämna glasyr fångar fönsterljuset. När väggen ligger i skugga är det nästan bara lågorna som skiljer sig från bakgrunden.",
+      "position": 35,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "contura-590-style",
+    "variant": "contura:contura-590-style",
+    "rights": "pending",
+    "scene": {
+      "file": "hog-svart-kamin-trappa.webp",
+      "title": "En hög cylinder vid trappan",
+      "theme": "Modern villa",
+      "alt": "Hög svart kamin vid en vit vägg i ett vardagsrum med ektrappa och loft.",
+      "copy": "Den mörka ytan ovanför luckan drar blicken upp mot loftet. Jämför med en lägre kamin genom att täcka över den översta delen av bilden.",
+      "position": 36,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "jotul-f-200-v2",
+    "variant": "jotul:B30067015",
+    "rights": "pending",
+    "scene": {
+      "file": "kamin-horn-timmerstuga.webp",
+      "title": "Ett hörn i höstsol",
+      "theme": "Skogsstuga",
+      "alt": "Fristående gjutjärnskamin i ett putsat hörn mellan synliga träbjälkar och ett fönster.",
+      "copy": "Det bågformade glaset och de svängda benen ger en mjuk kontur mot den ojämna putsen. Solen från sidan lyfter fram ytan på väggen.",
+      "position": 37,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "nordpeis-duo-1",
+    "variant": "nordpeis:braskamin/duo-1",
+    "rights": "pending",
+    "scene": {
+      "file": "eld-pa-pelare-matrum.webp",
+      "title": "Utsikt från matbordet",
+      "theme": "Fjällstuga",
+      "alt": "Svart pelarkamin med sidoglas vid ett matbord med utsikt mot en snöig sluttning.",
+      "copy": "Den höga luckan syns över bordsskivan. Från rummet på andra sidan stenväggen får man en annan vinkel på elden genom sidoglaset.",
+      "position": 38,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "contura-210",
+    "variant": "contura:contura-210",
+    "rights": "pending",
+    "scene": {
+      "file": "kamin-oppen-spis.webp",
+      "title": "I den gamla spisöppningen",
+      "theme": "Stadsvåning",
+      "alt": "Kompakt svart kamin på ben i en äldre öppen spis med ljus putsad omfattning.",
+      "copy": "Den gamla spisens breda ram finns kvar runt den mindre luckan. Mät öppningen både längst fram och längre in för att fånga upp avsmalnande sidor.",
+      "position": 39,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "jotul-f-305-ll",
+    "variant": "jotul:B21050459",
+    "rights": "pending",
+    "scene": {
+      "file": "vit-kamin-hoga-ben.webp",
+      "title": "Vitt mot vitt vid havet",
+      "theme": "Vid vattnet",
+      "alt": "Vit kamin på höga ben mot vitt kakel intill ett fönster mot skärgården.",
+      "copy": "När ben och kamin smälter in i det ljusa kaklet framträder den mörka glasluckan. Fönstrens smala spröjs återkommer som skuggor på golvet.",
+      "position": 40,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "josef-davidssons-smalandsspisen-1896-toppansluten",
+    "variant": "josef-davidssons:101896003/1",
+    "rights": "pending",
+    "scene": {
+      "file": "smaland-vedspis-koppar.webp",
+      "title": "Koppar och midnattsblått",
+      "theme": "Lantkök",
+      "alt": "Vedspis med dubbla järnluckor, kopparkittel och mörkblått kakel under en bred spiskåpa.",
+      "copy": "De blå plattorna fortsätter köksluckornas färg in under kåpan. Kopparen i handtag och kärl fångar kvällsljuset från fönstret.",
+      "position": 41,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "aduro-1-1",
+    "variant": "aduro:50215",
+    "rights": "pending",
+    "scene": {
+      "file": "rund-kamin-tegelvagg.webp",
+      "title": "I den gamla fabriken",
+      "theme": "Stadsvåning",
+      "alt": "Rundad svart kamin mot rött tegel i ett loft med stora industrifönster.",
+      "copy": "Metallen i fönsterbågarna återkommer i kaminen. Mot det grova teglet syns den släta rundningen och det lilla ljusa handtaget tydligt.",
+      "position": 42,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "contura-620t-style",
+    "variant": "contura:contura-620t-style",
+    "rights": "pending",
+    "scene": {
+      "file": "taljsten-kustvilla.webp",
+      "title": "Sten vid vinterkusten",
+      "theme": "Vid vattnet",
+      "alt": "Hög täljstenskamin med ljusa ådror vid ett fönster mot en snöig strand.",
+      "copy": "Ljuset från havet lyfter fram skiftningarna i stenen. En smal svart ram kring elden ger en tydlig mittpunkt i det bleka rummet.",
+      "position": 43,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "jotul-f-500-eco",
+    "variant": "jotul:B30058691",
+    "rights": "pending",
+    "scene": {
+      "file": "stor-kamin-fjallstuga.webp",
+      "title": "Mot mörk natursten",
+      "theme": "Fjällstuga",
+      "alt": "Bred gjutjärnskamin med välvda spröjs framför en grov stenmur i en timmerstuga.",
+      "copy": "Mot en mörk mur får järnet en lågmäld roll. När man tänder brasan framträder de tunna bågarna i den breda luckan.",
+      "position": 44,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "morso-7843",
+    "variant": "morso:produkt/morso-7843",
+    "rights": "pending",
+    "scene": {
+      "file": "kamin-glasveranda.webp",
+      "title": "Höst på glasverandan",
+      "theme": "Modern villa",
+      "alt": "Kamin med vedfack och sidoglas på en inglasad veranda med rutigt golv.",
+      "copy": "Det rutiga golvet och de spröjsade fönstren ger många raka linjer. Den rundade fronten bryter mönstret där väggarna möts.",
+      "position": 45,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "aduro-9-5",
+    "variant": "aduro:50299",
+    "rights": "pending",
+    "scene": {
+      "file": "hog-eld-vardagsrum.webp",
+      "title": "En fond av röd lera",
+      "theme": "Modern villa",
+      "alt": "Hög svart kamin vid en terrakottaröd vägg och ett långt fönster mot gröna ormbunkar.",
+      "copy": "Den varma väggen bakom elden möter ormbunkarnas gröna toner. Från fåtöljen hamnar lågorna i höjd med fönstret.",
+      "position": 46,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "jotul-f-135",
+    "variant": "jotul:B30049128",
+    "rights": "pending",
+    "scene": {
+      "file": "smal-kamin-gardshus.webp",
+      "title": "Gästhus bland tallar",
+      "theme": "Skogsstuga",
+      "alt": "Smal svart pelarkamin mellan en grå putsvägg och ett stort fönster mot skogen.",
+      "copy": "Pelaren lämnar en del av väggen synlig under brasan. Utanför fönstret fortsätter de smala stammarna samma lodräta mönster.",
+      "position": 47,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "contura-410t",
+    "variant": "contura:contura-410t",
+    "rights": "pending",
+    "scene": {
+      "file": "taljsten-i-horn.webp",
+      "title": "Grå toner mot fjällen",
+      "theme": "Fjällstuga",
+      "alt": "Hög smal täljstenskamin med hörnglas vid en grå stenvägg under ett trätak.",
+      "copy": "De stående skivorna runt elden är ljusare än muren bakom. Stenens ådror löper uppåt medan fogarna i väggen går på tvären.",
+      "position": 48,
+      "review": "approved"
+    }
+  },
+  {
+    "slug": "contura-330g",
+    "variant": "contura:contura-330g",
+    "rights": "pending",
+    "scene": {
+      "file": "lag-bred-kamin-stenbank.webp",
+      "title": "Eld på stenbänken",
+      "theme": "Vid vattnet",
+      "alt": "Låg bred svart kamin på en lång ljus stenbänk i kvällssol vid sjön.",
+      "copy": "Stenbänken löper från brasan till fönstret. Den blanka ramen runt glaset speglar träden och tar in lite av utsikten i rummet.",
+      "position": 49,
+      "review": "approved"
+    }
+  }
+]

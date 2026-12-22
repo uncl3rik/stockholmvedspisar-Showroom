@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="520" viewBox="0 0 500 520">
+<style>path.fl{transform-box:fill-box;transform-origin:center bottom;animation:fire 2.8s ease-in-out infinite alternate}@keyframes fire{to{transform:scaleY(.9) skewX(3deg)}}@media(prefers-reduced-motion:reduce){path.fl{animation:none}}</style>
+<defs><radialGradient id="warm" cx=".5" cy=".8" r=".65"><stop stop-color="#ff7200"/><stop offset="1" stop-color="#591800" stop-opacity=".1"/></radialGradient></defs>
+<rect x="14" y="221" width="472" height="282" rx="8" fill="#17120f" stroke="#a87b4f" stroke-width="4"/><rect x="42" y="249" width="416" height="222" rx="5" fill="#231b16" stroke="#7a3a28" stroke-width="5"/><rect x="456" y="305" width="9" height="91" rx="4" fill="#a87b4f"/>
+<g transform="translate(250,270) scale(1.28 1.26)">
+<rect x="-136" y="0" width="272" height="138" rx="10" fill="url(#warm)"/>
+<path class="fl" fill="#ff7200" d="M-91 128Q-70 47 -69 51L-28 91Q-38 50 0 2Q2 53 37 78L68 38Q67 70 95 128Z"/>
+<path class="fl" fill="#ffc18d" d="M-55 130Q-22 60 -23 62L-6 103L32 52L50 130Z"/>
+<rect x="-107" y="117" width="214" height="18" rx="9" fill="#7a3a28"/><ellipse cx="0" cy="132" rx="80" ry="6" fill="#ff9b3d"/>
+</g></svg>

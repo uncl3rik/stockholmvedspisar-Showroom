@@ -44,3 +44,9 @@ export function hollowInsert(body: BoxPart, glass: BoxPart, tunnel: boolean, sid
     ].filter(p => p.size.every(n => n > 0));
   });
 }
+
+/** Project the centre of each face into a common texture space before applying repeats. */
+export function faceOffsets(position: BoxPart['position'], meters: [number,number]): [number,number][] {
+  const [x,y,z] = position;
+  return [[-z,y],[z,y],[x,-z],[x,z],[x,y],[-x,y]].map(([u,v])=>[u/meters[0],v/meters[1]]);
+}

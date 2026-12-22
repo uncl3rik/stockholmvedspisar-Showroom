@@ -382,3 +382,35 @@ test('portal bounds fit at extremes, enforce front glass and keep unsupported in
   const invalid=readEnclosure(conturaConstruction,{profil:'portal.160',portalm:'9999.1.9999.1.9999'});
   assert.deepEqual([invalid.lintelHeight,invalid.portalProjection,invalid.upperRecess,invalid.plinthProjection,invalid.plinthExtension],[300,40,160,20,150]);
 });
+
+const { createSketch, changeSketch, examples, sketchHref, loadSketch, overallSize } = load('src/lib/eldstad/studio.ts');
+test('studio presets fit and survive saved links with optional room preferences',()=>{
+  for (const {sketch} of examples) {
+    const {insert,config}=sketch;
+    assert.equal(calculateGeometry(insert.construction,config).tooSmall,false);
+    const saved=draftFromHref(sketchHref(sketch,{kvm:'32.5',placering:'horn'}));
+    assert.ok(saved);
+    const restored=loadSketch(saved.href);
+    assert.deepEqual(plain(restored.sketch.config),plain(config));
+    assert.equal(restored.prefs.kvm,'32.5');
+    assert.equal(restored.prefs.placering,'horn');
+  }
+});
+test('switching to portal retains finishes and reports incompatible modules',()=>{
+  const before=createSketch('variant-contura-i8',{mat:'kakel',kul:'svart',hy:'1',glas:'right'});
+  const {sketch,message}=changeSketch(before,{profile:'portal'});
+  assert.equal(sketch.config.finish,'kakel');
+  assert.equal(sketch.config.color,'svart');
+  assert.equal(sketch.config.glazing,'front');
+  assert.match(message,/hylla/);
+  assert.match(message,/sidoglas/);
+  assert.equal(overallSize(sketch.config).width,sketch.config.width + 2*sketch.config.plinthExtension);
+  assert.equal(before.config.glazing,'right');
+});
+test('front texture remains continuous over the split used for the cutaway',()=>{
+  const {faceOffsets}=load('src/lib/eldstad/surfaces.ts');
+  const [a,b]=splitShell({id:'slab',position:[.1,1,0],size:[1.2,1,.4],kind:'shell'});
+  const scale=[2.4,2.4];
+  const edge=(p,sign)=>faceOffsets(p.position,scale)[4][0]+sign*faceRepeats(p.size,scale)[4][0]/2;
+  assert.ok(Math.abs(edge(a,1)-edge(b,-1))<1e-10);
+});

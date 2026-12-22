@@ -1,0 +1,435 @@
+{
+  "https://www.westbo.net/s/Westbo-300-Westbo-300-Modern-ved-Sv-NEW-kfkm.pdf": {
+    "page": 13,
+    "specs": {
+      "Nominell effekt": "5,5 kW",
+      "Verkningsgrad": "80 %",
+      "Vikt": "110 kg",
+      "Höjd": "850-920 mm",
+      "Djup": "600 mm",
+      "Bredd": "300 mm",
+      "Tekniskt datablad (L,H,W)": "300x890-920x600 mm",
+      "Vikt i datablad": "110 kg"
+    }
+  },
+  "https://www.westbo.net/s/Carl-95-ved-Sv-NEW-aahb.pdf": {
+    "page": 11,
+    "specs": {
+      "Nominell effekt": "4,0 kW",
+      "Verkningsgrad": "82 %",
+      "Vikt": "70 kg",
+      "Höjd": "953 mm",
+      "Bredd": "431 mm",
+      "Djup": "441 mm",
+      "Tekniskt datablad (L,H,W)": "431x953x441 mm",
+      "Vikt i datablad": "70 kg"
+    }
+  },
+  "https://www.westbo.net/s/V85-L-ved-Sv-NEW-4tg8.pdf": {
+    "page": 12,
+    "specs": {
+      "Nominell effekt": "6,0 kW",
+      "Verkningsgrad": "80 %",
+      "Vikt": "135 kg",
+      "Höjd": "850 mm",
+      "Bredd": "706 mm",
+      "Djup": "410 mm",
+      "Tekniskt datablad (L,H,W)": "706x850x410 mm",
+      "Vikt i datablad": "135 kg"
+    }
+  },
+  "https://www.westbo.net/s/V240-ved-Sv-NEW-wp5r.pdf": {
+    "page": 11,
+    "specs": {
+      "Nominell effekt": "4,5 kW",
+      "Verkningsgrad": "81 %",
+      "Vikt": "160 kg",
+      "Höjd": "1398 mm",
+      "Bredd": "471 mm",
+      "Djup": "433 mm",
+      "Tekniskt datablad (L,H,W)": "471x1398x433 mm",
+      "Vikt i datablad": "160 kg"
+    }
+  },
+  "https://www.westbo.net/s/Classic-L-ved-Sv-NEW.pdf": {
+    "page": 13,
+    "specs": {
+      "Nominell effekt": "5,0 kW",
+      "Verkningsgrad": "86 %",
+      "Vikt": "245 kg",
+      "Höjd": "1960/2060 mm",
+      "Bredd": "525 mm",
+      "Djup": "525 mm",
+      "Tekniskt datablad (L,H,W)": "525x1960/2060X525 mm",
+      "Vikt i datablad": "245 kg"
+    }
+  },
+  "https://www.westbo.net/s/Classic-ved-Sv-NEW-2a9g.pdf": {
+    "page": 13,
+    "specs": {
+      "Nominell effekt": "7,0 kW",
+      "Verkningsgrad": "81 %",
+      "Vikt": "245 kg",
+      "Höjd": "1960/2060 mm",
+      "Bredd": "525 mm",
+      "Djup": "525 mm",
+      "Tekniskt datablad (L,H,W)": "525x1960/2060X525 mm",
+      "Vikt i datablad": "245 kg"
+    }
+  },
+  "https://www.westbo.net/s/V125-ved-Sv-NEW-habf.pdf": {
+    "page": 12,
+    "specs": {
+      "Nominell effekt": "7,2 kW",
+      "Verkningsgrad": "77 %",
+      "Vikt": "180 kg",
+      "Höjd": "1250 mm",
+      "Bredd": "524 mm",
+      "Djup": "458 mm",
+      "Tekniskt datablad (L,H,W)": "524x1250x458 mm",
+      "Vikt i datablad": "180 kg"
+    }
+  },
+  "https://www.westbo.net/s/V100-ved-Sv-NEW-xtg2.pdf": {
+    "page": 12,
+    "specs": {
+      "Nominell effekt": "4,5 kW",
+      "Verkningsgrad": "81 %",
+      "Vikt": "100 kg",
+      "Höjd": "1000 mm",
+      "Bredd": "425 mm",
+      "Djup": "274 mm",
+      "Tekniskt datablad (L,H,W)": "25x1000x374 mm",
+      "Vikt i datablad": "100 kg"
+    }
+  },
+  "https://www.westbo.net/s/Carl-120-ved-Sv-NEW-mx6h.pdf": {
+    "page": 11,
+    "specs": {
+      "Nominell effekt": "5,7 kW",
+      "Verkningsgrad": "83 %",
+      "Vikt": "135 kg",
+      "Höjd": "1208 mm",
+      "Bredd": "496 mm",
+      "Djup": "570 mm",
+      "Tekniskt datablad (L,H,W)": "570x1208x496 mm",
+      "Vikt i datablad": "135 kg"
+    }
+  },
+  "https://www.westbo.net/s/Standard-HVA26-ved-Sv-NEW-pkyw.pdf": {
+    "page": 13,
+    "specs": {
+      "Nominell effekt": "5,2 kW",
+      "Verkningsgrad": "85 %",
+      "Tekniskt datablad (L,H,W)": "630x520x330 mm",
+      "Vikt i datablad": "140 kg"
+    }
+  },
+  "https://www.westbo.net/s/WeRa-M2-ved-Sv-NEW.pdf": {
+    "page": 12,
+    "specs": {
+      "Nominell effekt": "7,0 kW",
+      "Verkningsgrad": "80 %",
+      "Vikt": "150 kg",
+      "Höjd": "700 mm",
+      "Bredd": "504 mm",
+      "Djup": "601 mm",
+      "Tekniskt datablad (L,H,W)": "504x700x601 mm",
+      "Vikt i datablad": "150 kg"
+    }
+  },
+  "https://www.westbo.net/s/Ornament-30-Standard-30-ved-Sv-NEW.pdf": {
+    "page": 11,
+    "specs": {
+      "Nominell effekt": "8,0 kW",
+      "Verkningsgrad": "75,2 %",
+      "Vikt": "175 kg",
+      "Höjd": "850-890 mm",
+      "Bredd": "310 mm",
+      "Djup": "610 mm",
+      "Tekniskt datablad (L,H,W)": "295x850-890x610 mm",
+      "Vikt i datablad": "175 kg"
+    }
+  },
+  "https://www.westbo.net/s/Nobel-75-ved-Sv-NEW.pdf": {
+    "page": 12,
+    "specs": {
+      "Nominell effekt": "5,5 kW",
+      "Verkningsgrad": "75 %",
+      "Vikt": "134 kg",
+      "Höjd": "753 mm",
+      "Bredd": "557 mm",
+      "Djup": "353 mm",
+      "Tekniskt datablad (L,H,W)": "353 x 753 x 557 mm",
+      "Vikt i datablad": "135 kg"
+    }
+  },
+  "https://www.westbo.net/s/Nobel-90-ved-Sv-NEW-dxbn.pdf": {
+    "page": 12,
+    "specs": {
+      "Nominell effekt": "4,5 kW",
+      "Verkningsgrad": "81 %",
+      "Vikt": "100 kg",
+      "Höjd": "916,5 mm",
+      "Bredd": "355 mm",
+      "Djup": "326 mm",
+      "Tekniskt datablad (L,H,W)": "355x326x916,50 mm",
+      "Vikt i datablad": "100 kg"
+    }
+  },
+  "https://www.westbo.net/s/Westbo-300-Westbo-300-Modern-ved-Sv-NEW-8dgd.pdf": {
+    "page": 13,
+    "specs": {
+      "Nominell effekt": "5,5 kW",
+      "Verkningsgrad": "80 %",
+      "Vikt": "110 kg",
+      "Höjd": "850-920 mm",
+      "Djup": "600 mm",
+      "Bredd": "300 mm",
+      "Tekniskt datablad (L,H,W)": "300x890-920x600 mm",
+      "Vikt i datablad": "110 kg"
+    }
+  },
+  "https://www.westbo.net/s/WeRa-M1-ved-Sv-NEW.pdf": {
+    "page": 12,
+    "specs": {
+      "Nominell effekt": "4,5 kW",
+      "Verkningsgrad": "81 %",
+      "Vikt": "100 kg",
+      "Höjd": "700 mm",
+      "Bredd": "391 mm",
+      "Djup": "501 mm",
+      "Tekniskt datablad (L,H,W)": "25x1000x374 mm",
+      "Vikt i datablad": "100 kg"
+    }
+  },
+  "https://www.westbo.net/s/V85-ved-Sv-NEW-strs.pdf": {
+    "page": 12,
+    "specs": {
+      "Nominell effekt": "5,5 kW",
+      "Verkningsgrad": "75 %",
+      "Vikt": "134 kg",
+      "Höjd": "850 mm",
+      "Bredd": "625 mm",
+      "Djup": "410 mm",
+      "Tekniskt datablad (L,H,W)": "626x850x410 mm",
+      "Vikt i datablad": "134 kg"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2026/07/K600-Hog-svart-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "440 x 1330 x 440 mm",
+      "Verkningsgrad": "81%",
+      "Vikt": "155 kg",
+      "Effekt": "4–8 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2026/07/K600-Hog-taljsten-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "440 x 1330 x 440 mm",
+      "Verkningsgrad": "81%",
+      "Vikt": "180 kg",
+      "Effekt": "4–8 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2026/07/K600-Lag-svart-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "440 x 1090 x 440 mm",
+      "Verkningsgrad": "81%",
+      "Vikt": "145 kg",
+      "Effekt": "4–8 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2026/07/K600-Lag-taljsten-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "440 x 1090 x 440 mm",
+      "Verkningsgrad": "81%",
+      "Vikt": "157 kg",
+      "Effekt": "4–8 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2026/07/K700-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "564 x 824x 427 mm",
+      "Verkningsgrad": "80%",
+      "Vikt": "170 kg",
+      "Effekt": "4–9 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2026/07/K900-Hog-taljsten-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "470 x 1450 x 470 mm",
+      "Verkningsgrad": "76%",
+      "Vikt": "200 kg",
+      "Effekt": "4–8 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2026/07/K900-Lag-svart-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "470 x 1160 x 470 mm",
+      "Verkningsgrad": "76%",
+      "Vikt": "130 kg",
+      "Effekt": "4–8 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2026/07/K900-Lag-taljsten-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "470 x 1160 x 470 mm",
+      "Verkningsgrad": "76%",
+      "Vikt": "165 kg",
+      "Effekt": "4–8 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/K10-Murspis-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "700 x 2000 x 460 mm",
+      "Verkningsgrad": "ca 80%",
+      "Vikt": "550 kg",
+      "Effekt": "4–9 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/K11-Murspis-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "700 x 2000 x 660 mm",
+      "Verkningsgrad": "ca 80%",
+      "Vikt": "510 kg",
+      "Effekt": "4–9 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/K20-Murspis-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "900 x 2170 x 560 mm",
+      "Verkningsgrad": "ca 80%",
+      "Vikt": "850 kg",
+      "Effekt": "5–10 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/K21-Murspisar-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "900 x 2170 x 790 mm",
+      "Verkningsgrad": "ca 80%",
+      "Vikt": "800 kg",
+      "Effekt": "5–10 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/SK1001-Kassett-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "500 x 465 x 405 mm",
+      "Verkningsgrad": "83%",
+      "Vikt": "ca100 kg",
+      "Effekt": "4–9 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/SK1001S1-Kassett-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "500 x 465 x 405 mm",
+      "Verkningsgrad": "83%",
+      "Vikt": "ca100 kg",
+      "Effekt": "4–9 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/SK1001S2-Kassett-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "500 x 465 x 405 mm",
+      "Verkningsgrad": "83%",
+      "Vikt": "ca100 kg",
+      "Effekt": "4–9 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/SK2001-Kassett-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "600 x 535 x 485 mm",
+      "Verkningsgrad": "83%",
+      "Vikt": "ca125 kg",
+      "Effekt": "5–10 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/SK2001S1-Kassett-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "600 x 535 x 485 mm",
+      "Verkningsgrad": "83%",
+      "Vikt": "ca125 kg",
+      "Effekt": "5–10 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/SK2001S2-Kassett-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "600 x 535 x 485 mm",
+      "Verkningsgrad": "83%",
+      "Vikt": "ca125 kg",
+      "Effekt": "5–10 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/SK2002S1-Kassett-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "600 x 535 x 485 mm",
+      "Verkningsgrad": "83%",
+      "Vikt": "ca125 kg",
+      "Effekt": "5–10 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/SK1002-Kassett-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "500 x 465 x 405 mm",
+      "Verkningsgrad": "83%",
+      "Vikt": "ca100 kg",
+      "Effekt": "4–9 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/SK1002S1-Kassett-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "500 x 465 x 405 mm",
+      "Verkningsgrad": "83%",
+      "Vikt": "ca100 kg",
+      "Effekt": "4–9 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/SK1002S2-Kassett-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "500 x 465 x 405 mm",
+      "Verkningsgrad": "83%",
+      "Vikt": "ca100 kg",
+      "Effekt": "4–9 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/SK2002-Kassett-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "600 x 535 x 485 mm",
+      "Verkningsgrad": "83%",
+      "Vikt": "ca125 kg",
+      "Effekt": "5–10 kw"
+    }
+  },
+  "https://keddy.se/wp-content/uploads/2024/01/SK2002S2-Kassett-A4.pdf": {
+    "page": 1,
+    "specs": {
+      "Bredd X Höjd X Djup": "600 x 535 x 485 mm",
+      "Verkningsgrad": "83%",
+      "Vikt": "ca125 kg",
+      "Effekt": "5–10 kw"
+    }
+  }
+}

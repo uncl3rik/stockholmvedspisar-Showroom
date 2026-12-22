@@ -1,0 +1,58 @@
+{
+  "jotul-i-520-f": {
+    "sku":"B30044743", "glazing":"Frontglas",
+    "source":"https://media.eldabutiken.se/c6dbf18c-85ae-4c0b-a991-3ebd21bffc38/J%C3%98TUL%20I%20520%20F_monteringsanvisning.pdf#page=16"
+  },
+  "jotul-i-520-fl": {
+    "sku":"B30044744", "glazing":"Front och vänster sida",
+    "source":"https://media.eldabutiken.se/c6dbf18c-85ae-4c0b-a991-3ebd21bffc38/J%C3%98TUL%20I%20520%20F_monteringsanvisning.pdf#page=16"
+  },
+  "jotul-i-520-fr": {
+    "sku":"B30044745", "glazing":"Front och höger sida",
+    "source":"https://media.eldabutiken.se/c6dbf18c-85ae-4c0b-a991-3ebd21bffc38/J%C3%98TUL%20I%20520%20F_monteringsanvisning.pdf#page=16"
+  },
+  "jotul-i-520-frl": {
+    "sku":"B30044746", "glazing":"Front och båda sidor",
+    "source":"https://media.eldabutiken.se/c6dbf18c-85ae-4c0b-a991-3ebd21bffc38/J%C3%98TUL%20I%20520%20F_monteringsanvisning.pdf#page=16"
+  },
+  "jotul-i-620-f": {
+    "sku":"B30051910", "glazing":"Frontglas",
+    "source":"https://www.jotul.com/products/wood-fireplace-inserts/jotul-i-620-f"
+  },
+  "jotul-i-620-fl": {
+    "sku":"B30051935", "glazing":"Front och vänster sida",
+    "source":"https://www.jotul.com/products/wood-fireplace-inserts/jotul-i-620-fl"
+  },
+  "jotul-i-620-fr": {
+    "sku":"B30051934", "glazing":"Front och höger sida",
+    "source":"https://www.jotul.com/products/wood-fireplace-inserts/jotul-i-620-fr"
+  },
+  "jotul-i-620-frl": {
+    "sku":"B30051936", "glazing":"Front och båda sidor",
+    "source":"https://www.jotul.com/products/wood-fireplace-inserts/jotul-i-620-frl"
+  },
+  "scan-5103-fl": {
+    "sku":"B30066727", "glazing":"Front och vänster sida",
+    "source":"https://www.jotul.com/uk/products/fireplace-inserts/scan-5103-fr"
+  },
+  "scan-5103-fr": {
+    "sku":"B30066725", "glazing":"Front och höger sida",
+    "source":"https://www.jotul.com/uk/products/fireplace-inserts/scan-5103-fr"
+  },
+  "jotul-c-400-harmony": {
+    "sku":"B30043577", "door":"Två vikbara luckor",
+    "source":"https://www.jotul.com/se/produkter/spiskassetter/jotul-c-400-harmony"
+  },
+  "jotul-c-400-panorama": {
+    "sku":"B30043576", "door":"Böjt frontglas",
+    "source":"https://www.jotul.com/se/produkter/spiskassetter/jotul-c-400-panorama"
+  },
+  "jotul-i-400-harmony": {
+    "sku":"B30023147", "door":"Två vikbara luckor",
+    "source":"https://www.jotul.com/se/produkter/insatser/jotul-i-400-harmony"
+  },
+  "jotul-i-400-panorama": {
+    "sku":"B30023148", "door":"Böjt frontglas",
+    "source":"https://www.jotul.com/se/produkter/insatser/jotul-i-400-panorama"
+  }
+}

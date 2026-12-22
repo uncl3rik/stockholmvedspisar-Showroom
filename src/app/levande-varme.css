@@ -1,0 +1,108 @@
+/* Levande värme · Stockholm Vedspisar. Typsnitt levereras lokalt. */
+:root {
+  /* KELVINPALETTEN: eldens färger vid verklig temperatur */
+  --k-800:  #591800;  /* Mörkglöd */
+  --k-950:  #992900;  /* Glödbädd – accent/knapp i dagsljus, 6,7:1 mot linne */
+  --k-1100: #d13f00;  /* Kolglöd */
+  --k-1300: #ff5d00;  /* Låga */
+  --k-1600: #ff7200;  /* Brasa – accent/knapp på natt, 6,8:1 */
+  --k-1900: #ff8400;  /* Full eld – accent/knapp på kväll, 7,7:1 */
+  --k-2400: #ff9b3d;  /* Lågspets */
+  --k-2700: #ffa757;  /* Rumsljus */
+  --k-3500: #ffc18d;  /* Skymningsljus */
+
+  /* RUMMET: material */
+  --sot: #17120f; --kol: #231b16; --hard: #2e241e; --tegel: #7a3a28; --ek: #a87b4f;
+  --ljus-skymning:#e8d9c6; --aska: #cfc6ba; --linne: #f2ece2; --kalk: #fbf8f2; --granbarr: #2f4436;
+
+  /* UTSIDAN: endast himmel, fönster och snö – aldrig gränssnitt */
+  --ute-vinterbla: #2b3a52; --ute-midnatt: #0f1522; --ute-sno: #e9eef2; --ute-skymningsrand: #e0895a;
+
+  /* Typografi */
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --fs-display: 88px;  /* lh 88, ls -2px · mobil 46/48 */
+  --fs-1: 72px;        /* lh 72, ls -1.5px · mobil 40/42 */
+  --fs-2: 52px;        /* lh 56, ls -1px · mobil 34/38 */
+  --fs-3: 30px;        /* lh 34 · mobil 24/28 */
+  --fs-ingress: 20px;  /* lh 31 */
+  --fs-brod: 18px;     /* lh 28 – aldrig under 16 */
+  --fs-liten: 16px;    /* lh 25 */
+  --fs-etikett: 13px;  /* 600, versaler, ls 1.4px */
+  --fs-siffra: 22px;   /* mono 500, tabular-nums */
+
+  /* Värme: 0 = sval, 1 = full eld. Styr typografi, sken och skuggor. */
+  --varme: .6;
+  --soft: calc(var(--varme) * 100);            /* Fraunces SOFT-axel */
+  --rubrik-wght: calc(600 - var(--varme) * 120);
+
+  /* Avstånd (4 px-raster) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-14: 56px; --s-24: 96px;
+
+  /* Former */
+  --r-falt: 6px; --r-kort: 20px; --r-yta: 24px; --r-scen: 32px; --r-pill: 999px;
+  --r-valv: 999px 999px 14px 14px;      /* valvet: kaminlucka/kakelugnsnisch */
+  --r-valv-stor: 999px 999px 24px 24px;
+
+  /* Rörelse */
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --t-snabb: 200ms; --t-varm: 600ms; --t-ljus: 1200ms;  /* ljuslägen tonar över på 1,2 s */
+}
+
+/* STOCKHOLMSLJUSET: fyra lägen */
+:root, [data-ljus="dag"] {
+  --bg: #f2ece2; --yta: #fbf8f2; --text: #17120f; --text-mut: #62584e; --linje: #ddd3c4;
+  --accent: var(--k-950); --accent-text: #f2ece2; --himmel-1: #9fb6c8; --himmel-2: #e3e9ec; --eld: .15; --varme: var(--eld);
+}
+[data-ljus="skymning"] {
+  --bg: var(--ljus-skymning); --yta: #f4eadc; --text: #17120f; --text-mut: #5c4f43; --linje: #d2bfa8;
+  --accent: var(--k-950); --accent-text: #f2ece2; --himmel-1: var(--ute-vinterbla); --himmel-2: var(--ute-skymningsrand); --eld: .65; --varme: var(--eld);
+}
+[data-ljus="kvall"] {
+  --bg: #231b16; --yta: #2e241e; --text: #f2ece2; --text-mut: #bfb1a1; --linje: #3f332b;
+  --accent: var(--k-1900); --accent-text: #17120f; --himmel-1: var(--ute-midnatt); --himmel-2: var(--ute-vinterbla); --eld: 1; --varme: var(--eld);
+}
+[data-ljus="natt"] {
+  --bg: #17120f; --yta: #221a15; --text: #e6dccf; --text-mut: #a89a8a; --linje: #33281f;
+  --accent: var(--k-1600); --accent-text: #17120f; --himmel-1: #070a11; --himmel-2: #141c2b; --eld: .45; --varme: var(--eld);
+}
+html { background:var(--bg); color:var(--text); color-scheme:light }
+html:is([data-ljus="kvall"],[data-ljus="natt"]) {color-scheme:dark}
+
+/* VÄRMETYPOGRAFI */
+.rubrik { font-family: var(--font-display); font-weight: 500;
+  font-variation-settings: 'SOFT' var(--soft), 'wght' var(--rubrik-wght), 'opsz' 144;
+  transition: font-variation-settings var(--t-varm) ease; }
+.rubrik em { font-style: italic; color: var(--accent); }
+
+/* LJUSSÄTTNING: --lx/--ly (enhetsvektor från elden till elementet) sätts av levande-varme.js */
+.belyst {
+  --lx: 0; --ly: -1;
+  box-shadow:
+    calc(var(--lx) * (4px + var(--varme) * 22px)) calc(var(--ly) * (4px + var(--varme) * 22px) + 4px) calc(8px + var(--varme) * 34px) rgba(0,0,0,calc(.12 + var(--varme) * .35)),
+    inset calc(var(--lx) * -2px) calc(var(--ly) * -2px) 0 rgba(255,132,0,calc(var(--varme) * .6));
+  transition: box-shadow var(--t-varm) ease;
+}
+
+/* VÄRMS VID BERÖRING */
+.varm { transition: background var(--t-varm) ease, box-shadow var(--t-varm) ease, transform var(--t-varm) var(--ease); }
+.varm .rubrik { transition: font-variation-settings var(--t-varm) ease, color var(--t-varm) ease; }
+.varm:hover, .varm:focus-visible { box-shadow: 0 0 0 1px var(--k-1900), 0 18px 60px rgba(255,132,0,.22); transform: translateY(-3px); }
+.varm:hover .rubrik, .varm:focus-visible .rubrik { font-variation-settings: 'SOFT' 100, 'wght' 480, 'opsz' 144; }
+
+/* ASKFILM: svagt korn över mörka ytor (lägg som ::after på mörka ytor) */
+.askfilm { position: relative; isolation: isolate; }
+.askfilm::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background-image: url("/design/askfilm.svg"); background-size: 240px; opacity: .18; mix-blend-mode: screen; }
+
+/* SKENET: varmt ljus från elden, färgen följer --varme */
+.sken { background: radial-gradient(ellipse at 50% 80%, rgba(255,132,0,calc(var(--varme) * .6)), rgba(255,132,0,0) 62%); }
+
+
+.sv :focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){
+  html {scroll-behavior:auto}
+  .sv *,.sv *::before,.sv *::after,.sv,.sv::after {animation:none!important;transition:none!important}
+  .sv .varm:is(:hover,:focus-visible) {transform:none}
+}

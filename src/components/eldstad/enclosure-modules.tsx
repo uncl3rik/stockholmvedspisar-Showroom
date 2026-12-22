@@ -3,37 +3,46 @@ import { useEffect, useState } from 'react';
 import type { EnclosureConfig } from '@/lib/eldstad/configuration';
 import { detailLimits, profileLabels, type DetailDimension } from '@/lib/eldstad/details';
 
-export function MeasureControl({ id, label, value, min, max, onChange }: {id:string; label:string; value:number; min:number; max:number; onChange:(value:number)=>void}) {
-  const [text, setText] = useState(String(value));
-  useEffect(() => setText(String(value)), [value]);
+export function MeasureControl({ id, label, value, min, max, onChange, unit = 'mm' }: {
+  id:string; label:string; value:number; min:number; max:number; onChange:(value:number)=>void; unit?:'cm'|'mm';
+}) {
+  const factor = unit === 'cm' ? 10 : 1;
+  const format = (n: number) => String(n / factor).replace('.',',');
+  const [text, setText] = useState(format(value));
+  useEffect(() => setText(String(value / factor).replace('.',',')), [value, factor]);
   const commit = () => {
-    const parsed = text.trim() ? Number(text) : value;
-    const next = Number.isFinite(parsed) ? Math.max(min, Math.min(max, Math.round(parsed))) : value;
-    setText(String(next)); onChange(next);
+    const n = Math.round(Number(text.replace(',','.')) * factor);
+    const next = text.trim() && Number.isFinite(n) ? Math.min(max,Math.max(min,n)) : value;
+    setText(format(next));
+    if (next !== value) onChange(next);
   };
-  return <div className="dimension-control"><label htmlFor={id}>{label}<span>mm</span></label><div>
-    <input type="range" aria-label={label+' i mm'} min={min} max={max} step={1} value={value} onChange={e=>{setText(e.target.value);onChange(Number(e.target.value));}}/>
-    <input id={id} type="number" min={min} max={max} step={1} inputMode="numeric" value={text} onChange={e=>{setText(e.target.value);const n=Number(e.target.value);if(e.target.value && Number.isInteger(n) && n>=min && n<=max)onChange(n);}} onBlur={commit} onKeyDown={e=>{if(e.key==='Enter')commit();}}/>
-  </div></div>;
+  return <div className="dimension-control">
+    <label htmlFor={id}>{label} ({unit})</label>
+    <div>
+      <input type="range" aria-label={label + ' i ' + unit} min={min/factor} max={max/factor}
+        step={1/factor} value={value/factor} onChange={e=>onChange(Math.round(e.target.valueAsNumber*factor))}/>
+      <input id={id} type="text" inputMode="decimal" value={text} onChange={e=>setText(e.target.value)}
+        onBlur={commit} onKeyDown={e=>{if(e.key==='Enter') e.currentTarget.blur();}}/>
+    </div>
+  </div>;
 }
 type Props = {config:EnclosureConfig; onChange:(patch:Partial<EnclosureConfig>)=>void};
-const detailLabels: Record<DetailDimension,string> = {shoulderInset:'Indrag per sida',shelfExtension:'Utstick åt sidan',shelfProjection:'Djup framför omramningen',shelfThickness:'Hyllans tjocklek',woodWidth:'Öppningens bredd',woodHeight:'Öppningens höjd',woodDivisions:'Mellanplan',lintelHeight:'Överstyckets höjd',portalProjection:'Portal framför grundkroppen',upperRecess:'Överdel bakom grundkroppen',plinthProjection:'Sockel framför portalen',plinthExtension:'Sockelutstick per sida'};
-function DetailControl({name,config,onChange}:Props & {name:DetailDimension}) {
+const detailLabels: Record<DetailDimension,string> = {shoulderInset:'Indrag per sida',shelfExtension:'Utstick åt sidan',shelfProjection:'Djup framför omramningen',shelfThickness:'Hyllans tjocklek',woodWidth:'Öppningens bredd',woodHeight:'Öppningens höjd',woodDivisions:'Mellanplan',lintelHeight:'Överstyckets höjd',portalProjection:'Hur långt ramen sticker ut',upperRecess:'Indrag på överdelen',plinthProjection:'Sockel framför portalen',plinthExtension:'Sockelutstick per sida'};
+export function DetailControl({name,config,onChange}:Props & {name:DetailDimension}) {
   return <MeasureControl id={'detail-'+name} label={detailLabels[name]} value={config[name]} {...detailLimits[name]} onChange={value=>onChange({[name]:value})}/>;
 }
-export function ProfileControls({config,onChange,portalAvailable = true}:Props & {portalAvailable?:boolean}) {
-  return <fieldset><legend>Välj grundmodell</legend><div className="profile-choices">
-    {portalAvailable && <button type="button" className="portal-choice" aria-pressed={config.profile==='portal'} onClick={()=>onChange({profile:'portal'})}>
-      <svg viewBox="0 0 72 80" aria-hidden="true"><path d="M14 35V7H58V35M9 70V35H63V70M19 70V47H53V70M5 70H67V77H5ZM25 74H47"/><path d="M23 68V51H49V68Z"/></svg>
-      <strong>{profileLabels.portal}</strong><span>Markerad ram, indragen överdel och sammanhängande sockel.</span>
-    </button>}
-    {(['straight','stepped'] as const).map(profile=><button type="button" key={profile} aria-pressed={config.profile===profile} onClick={()=>onChange({profile})}>
-    <svg viewBox="0 0 72 80" aria-hidden="true"><path d={profile==='straight'?'M14 72V8H58V72Z':'M10 72V39H22V8H50V39H62V72Z'}/><path d="M24 63V47H48V63Z"/></svg><strong>{profileLabels[profile]}</strong><span>{profile==='straight'?'En sammanhållen volym':'Smalare överdel'}</span>
-  </button>)}</div>{config.profile==='stepped'&&<DetailControl name="shoulderInset" config={config} onChange={onChange}/>}<p className="control-help module-help">{config.profile==='portal' ? 'Portalens sidor är lika breda. Sockeln och överdelen följer bredden när du ändrar grundkroppen.' : 'Välj en grundform och anpassa måtten. Insatsen behåller sin storlek.'}</p></fieldset>;
+export function ProfileControls({config,onChange}:Props) {
+  return <fieldset><legend>Omramning</legend><div className="profile-choices">
+    {(['straight','stepped','portal'] as const).map(profile=><button type="button" key={profile} aria-pressed={config.profile===profile} onClick={()=>onChange({profile})}>
+      <svg viewBox="0 0 38 44" aria-hidden="true">
+        <path d={profile==='straight'?'M6 2h26v40H6z M11 24h16v12H11z':profile==='stepped'?'M11 2h16v17h6v23H5V19h6z M11 24h16v12H11z':'M7 18V2h24v16M4 37V18h30v19M10 37V24h18v13M2 37h34v5H2z'}/>
+      </svg>{profile==='portal'?'Portal':profileLabels[profile]}
+    </button>)}
+  </div></fieldset>;
 }
 export function PortalControls({config,onChange}:Props) {
   return <fieldset><legend>Portalens djup och detaljer</legend>
-    <p className="control-help">Portalens framsprång och överdelens indrag mäts från grundkroppens framsida. Sockelns extra djup mäts från portalen.</p>
+    <p className="control-help">Utstick och indrag räknas från omramningens framsida. Sockelns extra djup mäts från portalen.</p>
     {(['lintelHeight','portalProjection','upperRecess','plinthProjection','plinthExtension'] as const).map(name=><DetailControl key={name} name={name} config={config} onChange={onChange}/>)}
     <p className="control-help module-help">Sockeln har ett schematiskt ventilationsgaller. Gallrets verkliga mått och placering bestäms för vald insats.</p>
   </fieldset>;

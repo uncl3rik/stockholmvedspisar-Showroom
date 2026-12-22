@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Produktregister · Stockholm Vedspisar</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#252722;--paper:#f6f5f0;--edge:#dbdcd4;--rust:#a43d18;--green:#365f4d}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 system-ui,sans-serif}
+header{background:#242823;color:white}
+main,header>div{max-width:1380px;margin:auto;padding:0 4vw}
+header>div,.row,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header>div{padding-block:16px;font-weight:650;letter-spacing:-.3px}
+svg{color:#ff945c;width:27px}
+header span{margin-left:auto;color:#d4d7cf;font-size:12px;font-weight:400}
+h1,h2{font:normal clamp(38px,5vw,62px)/1.07 Georgia,serif;letter-spacing:-.045em;margin:28px 0 12px}
+h2{font-size:34px;margin-top:8px}
+p{margin:6px 0 18px;color:#575c54}
+button,input,select{font:inherit;color:inherit;min-height:42px}
+button{border:none;background:none;cursor:pointer;padding:0 12px;border-radius:6px}
+button:hover,a:hover{color:var(--rust)}
+nav{border-bottom:1px solid #bec3b9;gap:20px;margin-top:24px}
+nav button{padding:0 0 8px;border-bottom:3px solid transparent;border-radius:0;color:#575c54}
+nav [aria-pressed=true]{border-color:var(--rust);color:var(--rust);font-weight:650}
+.row{margin:22px 0 16px;align-items:end;gap:10px}
+label{display:grid;gap:5px;font-weight:600;font-size:13px;flex:1}
+label:first-child{flex:2}
+label{min-width:120px}
+label:first-child{min-width:220px}
+.row label.check{flex:none;min-width:auto;display:flex;align-items:center;gap:7px;min-height:42px}
+.check input{width:18px;height:18px;min-height:0;accent-color:var(--rust)}
+input,select{width:100%;border:1px solid #caccbf;border-radius:6px;padding:8px 10px;background:white;font-size:15px;font-weight:400}
+input[type=number]{min-width:106px}
+#reset{font-size:14px;text-decoration:underline}
+#result{font-size:14px;display:block;margin-bottom:10px}
+.frame{overflow:auto;background:white;border:1px solid var(--edge);border-radius:8px;max-height:68vh}
+table{width:100%;font-size:14px;white-space:nowrap;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 15px;border-bottom:1px solid #e8e9e2}
+th{background:#e8eae2;color:#4b5148;font-size:13px;font-weight:600;position:sticky;top:0}
+th button,td button{font:inherit;padding:0;min-height:0}
+td button{font-weight:650;text-align:left;text-decoration:underline;text-decoration-color:#c3b9ad;text-underline-offset:4px}
+tr:hover td{background:#fffaf0}
+.num{text-align:right}
+small{font-size:12px;color:#686e65;display:block}
+.tag{background:#e6efe6;color:var(--green);padding:4px 8px;font-size:12px;border-radius:4px;display:inline-block}
+.warn{color:#943b10;background:#fce7d7}
+.muted{background:#edf0f1;color:#575f63}
+a{color:var(--rust);overflow-wrap:anywhere}
+footer{padding:18px 0 34px;font-size:13px;color:#595e53}
+dialog{background:var(--paper);border:none;max-width:min(94vw,620px);border-radius:12px;padding:26px;color:inherit;width:100%}
+dialog::backdrop{background:#15180fc2}
+#close{float:right;background:white;border:1px solid var(--edge)}
+dl{display:grid;grid-template-columns:1fr 1fr}
+dt,dd{border-bottom:1px solid var(--edge);margin:0;padding:7px 0}
+dd{text-align:right;font-weight:600;overflow-wrap:anywhere}
+aside{padding:12px;margin:12px 0}
+summary{cursor:pointer;font-weight:600;margin:12px 0}
+[hidden]{display:none}
+@media(max-width:700px){label,label:first-child{flex:1 1 43%;min-width:0}label:first-child{flex-basis:100%}header span{display:none}nav{gap:12px;font-size:14px}th,td{padding:11px 9px}.frame{max-height:62vh}h1{margin-top:20px}dialog{padding:18px}}
+</style>
+<header><div><svg viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 1h8v6H12zM4 7h24v24H4zM7 31v4m18-4v4M4 26h24"/><path d="M16 23c-7 0-5-7 0-12 0 5 5 5 4 9q-1 3-4 3Z" fill="currentColor" stroke="none"/></svg>
+Stockholm Vedspisar<a href="bilder.html">Bildregister</a><span>Intern arbetskopia · Sverige</span></div></header>
+<main>
+<h1>Produktregister</h1>
+<p id="intro"></p>
+<nav aria-label="Vyer">
+<button data-view="all" aria-pressed="true">Utföranden</button>
+<button data-view="issues">Att granska</button>
+<button data-view="market">Marknadskarta</button>
+</nav>
+<form class="row" id="filters">
+<label>Sök<input id="search" type="search" placeholder="Modell, märke eller artikelnummer"></label>
+<label>Varumärke<select id="brand"><option value="">Alla märken</option></select></label>
+<label>Kategori<select id="category"><option value="">Alla kategorier</option></select></label>
+<label>Källstatus<select id="status"><option value="">Alla statusar</option><option value="listed">Listad</option><option value="unknown">Ej bekräftad</option><option value="discontinued">Utgången</option></select></label>
+<label>Maxbredd (mm)<input type="number" min="1" id="width" placeholder="Alla"></label>
+<label class="check"><input type="checkbox" id="oven">Med ugnsmått</label>
+<button id="reset" type="reset">Rensa</button>
+</form>
+<p id="result" aria-live="polite"></p>
+<div class="frame"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<footer>Listad betyder att produkten fanns i källans katalog vid hämtningen. Ett streck betyder att jämförbar uppgift saknas. Pris är lägsta observerade belopp i SEK per utförande. Måtten är produktmått. Kontrollera utförande och aktuellt installationsunderlag.</footer>
+</main>
+<dialog id="detail"><button id="close">Stäng ×</button><div id="content"></div></dialog>
+<script>
+const {rows,brands} = /*CATALOG_DATA*/;
+const el = id => document.getElementById(id);
+const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const link = (url,name) => url.startsWith('https://') ? '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+' ↗</a>' : '';
+const num = n => n == null ? '–' : Number(n).toLocaleString('sv-SE');
+const statusNames = {listed:'Listad',discontinued:'Utgången',unknown:'Ej bekräftad'};
+const status = r => '<span class="tag '+(r.status==='listed'?'':'muted')+'">'+statusNames[r.status]+'</span>';
+const text = s => String(s).toLowerCase().replaceAll('ø','o').normalize('NFKD').replace(/[\u0300-\u036f\W_]/g,'');
+function metric(r,k){
+  if (r[k]!=null) return num(r[k]);
+  const raw=r.raw_specs;
+  if(k==='height_mm' && !r.issues.length && /^\(?\d[\d()/ –-]+mm$/.test(raw.Höjd)) return raw.Höjd.replace(/\s*mm$/,'');
+  if(k==='power_kw' && !r.issues.length && /^[\d–-]+ kw$/i.test(raw.Effekt)) return raw.Effekt.split(' ')[0];
+  return '–';
+}
+const columns = {variant:'Modell / utförande',category:'Kategori',width_mm:'Bredd mm',height_mm:'Höjd mm',depth_mm:'Djup mm',power_kw:'kW',from_sek:'Från kr',status:'Status'};
+let view='all',sort='variant',dir=1;
+const indexed = rows.map((r,i)=>({...r,i,key:text([r.brand,r.variant,r.sku,r.variant_id,r.category].join(' '))}));
+el('intro').textContent = new Set(rows.map(r=>r.brand)).size+' märken · '+new Set(rows.map(r=>r.model_id)).size+' modeller och modellfamiljer · '+rows.filter(r=>r.status==='listed').length+' listade utföranden · '+rows.filter(r=>r.status==='discontinued').length+' utgångna · '+rows.filter(r=>r.status==='unknown').length+' obekräftade';
+for(const key of ['brand','category']) for(const value of [...new Set(rows.map(r=>r[key]))].sort()) el(key).add(new Option(value,value));
+function draw(){
+  el('filters').hidden = view==='market';
+  el('body').parentElement.parentElement.scrollTop=0;
+  if(view==='market'){
+    el('result').textContent=brands.length+' märken och leverantörer att bevaka. Antalet visar vad som finns i arbetskopian.';
+    el('head').innerHTML='<tr><th>Namn</th><th>Område</th><th>Kontaktväg eller källa</th><th>Utföranden</th></tr>';
+    el('body').innerHTML=brands.map(b=>'<tr><td>'+esc(b.name)+'</td><td>'+esc(b.focus)+'</td><td>'+link(b.url,b.channel)+'</td><td>'+(b.total||'Ej importerad')+'</td></tr>').join('');
+    return;
+  }
+  const q = text(el('search').value), width = Number(el('width').value);
+  const hits = indexed.filter(r=>(view!=='issues'||r.issues.length)&&r.key.includes(q)&&(!el('oven').checked||r.oven_width_mm)&&
+    ['brand','category','status'].every(k=>!el(k).value||r[k]===el(k).value)&&(!width||(r.width_mm&&Number(r.width_mm)<=width)));
+  const field = r=>sort==='variant'?r.brand+' '+r.variant:r[sort];
+  hits.sort((a,b)=>{
+    const x=field(a), y=field(b);
+    if(x==null||y==null) return Number(x==null)-Number(y==null);
+    return dir*(['variant','category','status'].includes(sort)?x.localeCompare(y,'sv',{numeric:true}):Number(x)-Number(y));
+  });
+  el('result').textContent=hits.length+' träffar · Välj modell för specifikationer och källor';
+  const keys=Object.keys(columns);
+  el('head').innerHTML='<tr>'+keys.map((k,i)=>'<th class="'+(i>1&&i<7?'num':'')+'"><button data-sort="'+k+'">'+columns[k]+(sort===k?(dir===1?' ↑':' ↓'):'')+'</button></th>').join('')+'</tr>';
+  el('body').innerHTML=hits.map(r=>'<tr><td><button data-id="'+r.i+'">'+esc(r.brand+' '+r.variant)+'</button>'+
+    (r.issues.length?' <span class="tag warn">Granska</span>':'')+'</td><td>'+esc(r.category)+'</td>'+
+    keys.slice(2,7).map(k=>'<td class="num">'+esc(metric(r,k))+'</td>').join('')+'<td>'+status(r)+'</td></tr>').join('')||'<tr><td colspan="8">Inga utföranden matchar filtren.</td></tr>';
+}
+function show(r){
+  const values = {'Artikelnummer':r.sku,'Bredd × höjd × djup i mm':['width_mm','height_mm','depth_mm'].map(k=>metric(r,k)).join(' × '),
+    'Ugn, B × H × D i mm':r.oven_width_mm?[r.oven_width_mm,r.oven_height_mm,r.oven_depth_mm].map(num).join(' × '):null,
+    'Vikt i kg':num(r.weight_kg),[r.power_kind==='nominal'?'Nominell effekt i kW':'Effekt i kW']:metric(r,'power_kw'),
+    'Verkningsgrad i %':r.efficiency_pct?num(r.efficiency_pct):r.raw_specs.Verkningsgrad?.match(/^>([\d,.]+)%$/)?.[0].slice(0,-1),'Energiklass':r.energy_class,'Vedlängd i cm':num(r.log_length_cm),
+    'Rökrörsanslutning':r.outlet,'Glas':r.glazing,'Färger':r.colors,'Frånpris i kr':num(r.from_sek),'Materialval':r.configurations||null};
+  el('content').innerHTML=status(r)+'<h2>'+esc(r.brand+' '+r.variant)+'</h2>'+esc(r.category)+' · '+esc(r.date)+
+    r.issues.map(s=>'<aside class="warn">'+esc(s)+'</aside>').join('')+
+    '<dl>'+Object.entries(values).filter(([,v])=>v&&v!=='–').map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'+
+    link(r.source_url,r.source_kind==='manufacturer'?'Tillverkarens produktsida':'Återförsäljarens produktsida')+
+    (r.raw_specs.Underlag?'<br>'+link(r.raw_specs.Underlag,'Tekniskt underlag (PDF)'):'')+
+    (r.raw_specs.Priskälla?'<br>'+link(r.raw_specs.Priskälla,'Sidan där priset angavs'):'')+
+    (r.documents.length?'<details><summary>Dokument ('+r.documents.length+')</summary>'+r.documents.map(u=>'<p>'+link(u,u.split('/').at(-1))+'</p>').join('')+'</details>':'')+
+    '<details><summary>Källvärden</summary><dl>'+Object.entries(r.raw_specs).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl></details>';
+  el('detail').showModal();
+  el('detail').scrollTop=0;
+}
+el('close').onclick=()=>el('detail').close();
+el('filters').oninput=draw;
+el('filters').onreset=()=>{sort='variant';dir=1;setTimeout(draw,0)};
+el('filters').onsubmit=e=>e.preventDefault();
+el('body').onclick=e=>{if(e.target.dataset.id)show(rows[e.target.dataset.id])};
+el('head').onclick=e=>{const k=e.target.dataset.sort;if(k){dir=k===sort?-dir:1;sort=k;draw()}};
+document.querySelectorAll('nav button').forEach(button=>{
+  button.textContent+=' ('+({all:rows.length,issues:rows.filter(r=>r.issues.length).length,market:brands.length})[button.dataset.view]+')';
+  button.onclick=()=>{
+    view=button.dataset.view;
+    document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    draw();
+  };
+});
+draw();
+</script>
+</html>

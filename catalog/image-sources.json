@@ -1,0 +1,576 @@
+[
+  {
+    "variant": "aduro:50553",
+    "page": "https://adurofire.com/sv-se/products/aduro-15-2",
+    "date": "2026-12-21",
+    "urls": [
+      "https://adurofire.com/cdn/shop/files/50553_aduro_15.2_fritlagt_1.jpg?v=1795182614",
+      "https://adurofire.com/cdn/shop/files/50553_aduro_15.2_1.jpg?v=1787520668",
+      "https://adurofire.com/cdn/shop/files/50553_aduro_15.2_detail_1.jpg?v=1787573882"
+    ]
+  },
+  {
+    "variant": "jotul:B30054879",
+    "page": "https://www.jotul.com/se/produkter/braskaminer/jotul-f-602-eco",
+    "date": "2026-12-21",
+    "urls": [
+      "https://cdn.sanity.io/images/7yge4kng/production/d9ec7d66786d1b4e2b46d75257c41ab361e51d44-1000x1000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/3fa4df13add18287853bd89c7afff1035abaa493-1000x1000.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/a28b68d3d87295f343902623aa11abfb66f1697d-1600x1120.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/b0e0fe4f1538bccde148df13eef3a8ff0ecf351c-1000x1000.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/1cd294e7bc00a080a9b3201455c40aad8781a95e-1600x1120.jpg"
+    ]
+  },
+  {
+    "variant": "contura:contura-110",
+    "page": "https://www.contura.eu/sv-se/kamin/braskamin/contura-110",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/909378/storage/MDA5MDkzNzgvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzMzg0MjA0",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/886187/storage/ODg2MTg3LzAvdGh1bWJuYWlsLy8vNTAzMzg0MTk2"
+    ]
+  },
+  {
+    "variant": "kratki:norrtelje-4851",
+    "page": "https://norrteljeeldstader.se/produkt/kratki-braskamin-sven/",
+    "date": "2026-10-02",
+    "urls": [
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-Sven-kamin-.jpg",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/193557_sven_a_wizka_.jpg.avif",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/193687_sven_black_wizka.jpg.avif",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-Sven-kamin-37.jpg",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-Sven-kamin-46.jpg",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-Sven-kamin-38.jpg",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-Sven-kamin-48.jpg",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-Sven-kamin-47.jpg",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-Sven-kamin-49.jpg",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-Sven-kamin-1.jpg"
+    ]
+  },
+  {
+    "variant": "jotul:B21050608",
+    "page": "https://www.jotul.com/se/produkter/braskaminer/jotul-f-105-ll",
+    "date": "2026-12-21",
+    "urls": [
+      "https://cdn.sanity.io/images/7yge4kng/production/737342ed861a2a78db78b39a7d676c26d1a21377-1000x1000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/0529b463e638e4abf0768ca0cbccfb9a78cc7ac0-1000x1000.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/33463d843d8fee095b4d8caf535663567585be7b-1600x1132.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/9a760ae3ffff680e37b0039fa8c4820f77997d58-1000x1000.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/75d89256a2429333f62c268fee307f1e8ef48220-1000x1000.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/63e5ca76fd744e9c2a0879b5471d0c77d589c69e-1000x1000.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/0d634196d1e5408cf4e5238de047a686b04576c8-1000x1000.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/522408b934c987c2bf692447abf2ec10a3234f9f-1600x1120.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/445b76fc0e7de2e7d6d3852e73ecf3a9bd97d9a3-1600x1079.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/e925905a1f9c448fed5641abe3d3dd2637c002c7-1600x1089.jpg"
+    ]
+  },
+  {
+    "variant": "contura:contura-810-style",
+    "page": "https://www.contura.eu/sv-se/kamin/braskamin/contura-810-style",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/326755/storage/MDAzMjY3NTUvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTQxNzgx",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/326757/storage/MDAzMjY3NTcvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTQxNzU3",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/326634/storage/MzI2NjM0LzAvdGh1bWJuYWlsLy8vNTAzNTQxNzIx"
+    ]
+  },
+  {
+    "variant": "aduro:50294",
+    "page": "https://adurofire.com/sv-se/products/aduro-9-3",
+    "date": "2026-12-21",
+    "urls": [
+      "https://adurofire.com/cdn/shop/files/50294_aduro_9.3_fritlagt_1.jpg?v=1795182418",
+      "https://adurofire.com/cdn/shop/files/50294_aduro_9.3_1.jpg?v=1787522480"
+    ]
+  },
+  {
+    "variant": "kratki:norrtelje-5318",
+    "page": "https://norrteljeeldstader.se/produkt/kratki-braskamin-erik/",
+    "date": "2026-10-02",
+    "urls": [
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-erik-kamin-svart-22.jpg",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/02/193641001erikkozaabsdrecoglass0000.png",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-erik-kamin-svart-30.jpg",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-erik-kamin-svart-29.jpg",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-erik-kamin-svart-20.jpg",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-erik-kamin-svart-21.jpg",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-erik-kamin-svart-28.jpg",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-erik-kamin-svart-31.jpg",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/01/Kratki-erik-kamin-svart.jpg",
+      "https://norrteljeeldstader.se/wp-content/uploads/2026/02/erikmatt-scaled.jpg"
+    ]
+  },
+  {
+    "variant": "contura:contura-556-style",
+    "page": "https://www.contura.eu/sv-se/kamin/braskamin/contura-556-style",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/327380/storage/MDAzMjczODAvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTgwNDM2",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/327550/storage/MDAzMjc1NTAvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTgwNDAw",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/327554/storage/MDAzMjc1NTQvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTgwMzY5",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/327555/storage/MDAzMjc1NTUvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTgwMzEz",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/327558/storage/MDAzMjc1NTgvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTgwMzI3",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/324766/storage/MzI0NzY2LzAvdGh1bWJuYWlsLy8vNTAzNTgwMDcw"
+    ]
+  },
+  {
+    "variant": "jotul:B21050458",
+    "page": "https://www.jotul.com/se/produkter/braskaminer/jotul-f-305-b",
+    "date": "2026-12-21",
+    "urls": [
+      "https://cdn.sanity.io/images/7yge4kng/production/67bb59b138ce9b648f79a842170a7d6bdc66e08b-1000x1000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/78b7b531db7311d2cf05608eb1fbe2605ffa26e1-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/cf5339618c217eebadc78627913141ebec7331ff-3000x2100.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/d08dcac0d54c24ae023f9ae5f46d36295dae0466-3000x2122.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/71db28af9093a02e060bf1e56f7febe2833a294a-3000x1996.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/989100f6b2f1fc520a2daedd44db9a2b59c5014b-3000x2206.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/e5e6c4e7550eb321a6208994d8602f2ac7ec68c6-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/36f9383ea30b56076929872421113b4b222e751c-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/c1a686688563d3e9d8d3e6e3d6772a2ad421492e-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/27a4c9481dd867477aff33b0277dc089cb6a3b31-1000x1000.png"
+    ]
+  },
+  {
+    "variant": "morso:produkt/morso-1412",
+    "page": "https://www.nspab.se/produkt/morso-1412/",
+    "date": "2026-12-21",
+    "urls": [
+      "https://www.nspab.se/wp-content/uploads/2024/01/1412.jpg",
+      "https://www.nspab.se/wp-content/uploads/2024/01/Morso-1412-miljo-1.jpg"
+    ]
+  },
+  {
+    "variant": "nordpeis:braskamin/me-pedestal",
+    "page": "https://www.nordpeis.com/se/braskamin/me-pedestal",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstore.nordpeis.com/hcms/v2.4/entity/dam/325320/storage/MDAzMjUzMjAvMC9wcmV2aWV3Ly8vNDk4ODYxMzU5"
+    ]
+  },
+  {
+    "variant": "contura:contura-510-style",
+    "page": "https://www.contura.eu/sv-se/kamin/braskamin/contura-510-style",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/327528/storage/MDAzMjc1MjgvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTc4Nzc4",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/327530/storage/MDAzMjc1MzAvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTc4NzQ3",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/327533/storage/MDAzMjc1MzMvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTc4NzE5",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/324829/storage/MzI0ODI5LzAvdGh1bWJuYWlsLy8vNTAzNTc4Njg0"
+    ]
+  },
+  {
+    "variant": "jotul:B30058789",
+    "page": "https://www.jotul.com/se/produkter/braskaminer/jotul-f-400-eco",
+    "date": "2026-12-21",
+    "urls": [
+      "https://cdn.sanity.io/images/7yge4kng/production/379932408665d56e10039f71d3ee78e31e94a46f-1000x1000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/21caa96d03dd142bca45d13748bfccd69f12b664-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/ceaed7473294dc090352741d6371f463ffc0bd56-1400x1022.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/b73a436feb9c85384d4eb06deb2c12b67ed42235-1400x1022.jpg"
+    ]
+  },
+  {
+    "variant": "aduro:50221",
+    "page": "https://adurofire.com/sv-se/products/aduro-22",
+    "date": "2026-12-21",
+    "urls": [
+      "https://adurofire.com/cdn/shop/files/50221_aduro_22_fritlagt_1.jpg?v=1795182402",
+      "https://adurofire.com/cdn/shop/files/50221_aduro_22_1.jpg?v=1788350454"
+    ]
+  },
+  {
+    "variant": "contura:contura-856-style",
+    "page": "https://www.contura.eu/sv-se/kamin/braskamin/contura-856-style",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/326751/storage/MDAzMjY3NTEvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTQ2NzA3",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/326648/storage/MzI2NjQ4LzAvdGh1bWJuYWlsLy8vNTAzNTM5MTcw"
+    ]
+  },
+  {
+    "variant": "jotul:B21050606",
+    "page": "https://www.jotul.com/se/produkter/braskaminer/jotul-f-105-b",
+    "date": "2026-12-21",
+    "urls": [
+      "https://cdn.sanity.io/images/7yge4kng/production/914840a0160df8935769908a0bb4f60aadd462e0-1000x1000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/a9c0b7fb52332644216294969b0616d73b4cf7f8-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/f5c02c0432a6f8addbcf8e742a85a9b02eaff7b0-1600x1132.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/de32d55a4eb7b54a581c59ea73f0c90798718b47-1600x1065.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/1cbdda4ee90613b06b4fb407792f9ae741c87b2c-1600x1065.jpg"
+    ]
+  },
+  {
+    "variant": "josef-davidssons:101931001",
+    "page": "https://josefdavidssons.se/produkt/vedspisar-och-kaminer/jd-idun-no-1/",
+    "date": "2026-12-21",
+    "urls": [
+      "https://josefdavidssons.se/wp-content/uploads/2021/11/Josef-Davidssons-Ny-Idun-1_kvadrat.png",
+      "https://josefdavidssons.se/wp-content/uploads/2020/04/JosefDavidsson_NyaIdun_2.jpg",
+      "https://josefdavidssons.se/wp-content/uploads/2023/05/Vedspisar_scen2_kam6_final-scaled.webp",
+      "https://josefdavidssons.se/wp-content/uploads/2023/05/Vedspisar_scen2_kam4_final-scaled.webp",
+      "https://josefdavidssons.se/wp-content/uploads/2023/05/Vedspisar_scen2_kam1_final-scaled.webp",
+      "https://josefdavidssons.se/wp-content/uploads/2023/05/Vedspisar_scen2_kam5_final-scaled.webp",
+      "https://josefdavidssons.se/wp-content/uploads/2023/05/Vedspisar_scen2_kam2_final-1-scaled.webp",
+      "https://josefdavidssons.se/wp-content/uploads/2021/11/Josef-Davidssons-Ny-Idun-4-kvadrat.png",
+      "https://josefdavidssons.se/wp-content/uploads/2021/11/Josef-Davidssons-Ny-Idun-5-kvadrat.png",
+      "https://josefdavidssons.se/wp-content/uploads/2021/11/Josef-Davidssons-Ny-Idun-6-kvadrat.png",
+      "https://josefdavidssons.se/wp-content/uploads/2021/11/Josef-Davidssons-Ny-Idun-2-kvadrat.png",
+      "https://josefdavidssons.se/wp-content/uploads/2021/11/Josef-Davidssons-Ny-Idun-3-kvadrat.png"
+    ]
+  },
+  {
+    "variant": "morso:produkt/morso-2b-classic",
+    "page": "https://www.nspab.se/produkt/morso-2b-classic/",
+    "date": "2026-12-21",
+    "urls": [
+      "https://www.nspab.se/wp-content/uploads/2024/01/2B-Classic.jpg",
+      "https://www.nspab.se/wp-content/uploads/2024/01/2B-Classic-miljo-1.jpg",
+      "https://www.nspab.se/wp-content/uploads/2024/01/2B-Classic-miljo.jpg"
+    ]
+  },
+  {
+    "variant": "jotul:B30023267",
+    "page": "https://www.jotul.com/se/produkter/braskaminer/jotul-f-163",
+    "date": "2026-12-21",
+    "urls": [
+      "https://cdn.sanity.io/images/7yge4kng/production/50ede9c966c45778b6696e542f12c1eb30393550-1000x1000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/85af94fcd3820bb428dc4b73dd960dd7624d6444-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/434393de72e07c798d35ecee2280f06cf4c7f96a-3000x2212.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/65b7edd76a44b95fa38f2bc19b064f392d87015c-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/1425d532330a9c69e22ea14faa69569b9b70ee3d-3000x2212.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/e15aec1e69cb9af8c4a594562599af5aa664b551-3000x2212.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/63de684abaf372af3977049b7f164de073ffd585-3000x2212.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/a32d733342397c67f456a9028acf93856aa60f60-3000x2212.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/6cad06000c795d7597f73900bef6df4d659d684e-3000x2100.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/49269a5fa7ecdd2a1756d239e51de3f616cb9f9e-3000x2100.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/6c4594f38ba21744dca43c72af9da98713b999b5-2485x3259.png"
+    ]
+  },
+  {
+    "variant": "contura:contura-310",
+    "page": "https://www.contura.eu/sv-se/kamin/braskamin/contura-310",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/325939/storage/MDAzMjU5MzkvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNDAzNzQ4",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/324728/storage/MzI0NzI4LzAvdGh1bWJuYWlsLy8vNTAzNDAzNjc2"
+    ]
+  },
+  {
+    "variant": "nordpeis:murspis-eldstad/lisboa",
+    "page": "https://www.nordpeis.com/se/murspis-eldstad/lisboa",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstore.nordpeis.com/hcms/v2.4/entity/dam/324991/storage/MDAzMjQ5OTEvMC9wcmV2aWV3Ly8vNDk4ODk1MTgx",
+      "https://assetstore.nordpeis.com/hcms/v2.4/entity/dam/325711/storage/MDAzMjU3MTEvMC9wcmV2aWV3Ly8vNDk4ODk1MjEz",
+      "https://assetstore.nordpeis.com/hcms/v2.4/entity/dam/325022/storage/MDAzMjUwMjIvMC9wcmV2aWV3Ly8vNDk4ODk1MTQ5"
+    ]
+  },
+  {
+    "variant": "aduro:50554",
+    "page": "https://adurofire.com/sv-se/products/aduro-15-3",
+    "date": "2026-12-21",
+    "urls": [
+      "https://adurofire.com/cdn/shop/files/50554_aduro_15.3_fritlagt_1.jpg?v=1795182619",
+      "https://adurofire.com/cdn/shop/files/50554_aduro_15.3_1.jpg?v=1787520670"
+    ]
+  },
+  {
+    "variant": "contura:contura-51",
+    "page": "https://www.contura.eu/sv-se/kamin/gjutjarnskamin/contura-51",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/325607/storage/MDAzMjU2MDcvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNDU0OTUz",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/324713/storage/MzI0NzEzLzAvdGh1bWJuYWlsLy8vNTAzNDU0OTE0"
+    ]
+  },
+  {
+    "variant": "jotul:B21061617",
+    "page": "https://www.jotul.com/se/produkter/braskaminer/jotul-f-373-advance",
+    "date": "2026-12-21",
+    "urls": [
+      "https://cdn.sanity.io/images/7yge4kng/production/b6f9988672b6d8e63946d132a55a95e6c03aaee0-1000x1000.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/7a5d4ad45c83222ef78c40393e747f25aaa6cf90-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/5edd4638d9e8c914f782706d999da5051c479982-3000x1979.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/3cb030bddc49a6500c3001c17bbd9760be7cb792-3000x1996.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/6515e884831c1a40de1d4330d016e8546f9d0e0c-3000x1996.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/ac8b7ebce0dedd8359d7a609b90b4600e96aea32-3000x2012.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/626d5d566b02f9a1e02ea9be54a352b35cc52d5c-3000x2012.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/b212505196839af688a7eb2e789e5f0c3bc2eba9-3000x2000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/1afb585e5877f1e7042fd8a9e531f5848d6648a8-3000x1977.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/c31b05e97ff171294076b747f6055819406adfb8-3000x2000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/78ad461a9c4feae8ea9a5f349b9399468ff4bf3b-3000x2000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/ece63d186d377cb4207e927bb388bc67650a84f0-3000x2000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/ae7183f32e0d1c54c5c52ffadba7468f0f6eaf4b-3000x2000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/cebbcdac696cd99a95441bb13ab84e147bfff3ad-3000x1918.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/87961e4bd6accdac4e6fd7f37ec9514afde6116b-3000x2000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/dbfe9dee27135341ebbc94409448efb596011228-2000x1200.jpg"
+    ]
+  },
+  {
+    "variant": "josef-davidssons:100032001",
+    "page": "https://josefdavidssons.se/produkt/vedspisar-och-kaminer/josef-davidssons-viking-30-toppansluten/",
+    "date": "2026-12-21",
+    "urls": [
+      "https://josefdavidssons.se/wp-content/uploads/2024/05/Smalspis_Viking_30_Topp_frilagd_100032001.jpg",
+      "https://josefdavidssons.se/wp-content/uploads/2017/03/JosefDavidsson_Viking30_3-version2.jpg",
+      "https://josefdavidssons.se/wp-content/uploads/2017/03/JosefDavidsson_Viking30_4-version2.jpg",
+      "https://josefdavidssons.se/wp-content/uploads/2017/03/JosefDavidsson_Viking30_5-version2.jpg"
+    ]
+  },
+  {
+    "variant": "morso:produkt/morso-6148",
+    "page": "https://www.nspab.se/produkt/morso-6148/",
+    "date": "2026-12-21",
+    "urls": [
+      "https://www.nspab.se/wp-content/uploads/2024/10/6148.jpg"
+    ]
+  },
+  {
+    "variant": "aduro:50250",
+    "page": "https://adurofire.com/sv-se/products/aduro-23",
+    "date": "2026-12-21",
+    "urls": [
+      "https://adurofire.com/cdn/shop/files/50250_aduro_23_fritlagt_1.jpg?v=1796890643",
+      "https://adurofire.com/cdn/shop/files/50250_aduro_23_1.jpg?v=1796890644",
+      "https://adurofire.com/cdn/shop/files/50250_aduro_23_2.jpg?v=1796890644",
+      "https://adurofire.com/cdn/shop/files/50250_aduro_23_deatil_3.jpg?v=1787573882",
+      "https://adurofire.com/cdn/shop/files/50250_aduro_23_deatil_1.jpg?v=1787559385",
+      "https://adurofire.com/cdn/shop/files/50250_aduro_23_deatil_2.jpg?v=1787559384",
+      "https://adurofire.com/cdn/shop/files/50250_aduro_23_deatil_4.jpg?v=1787573882",
+      "https://adurofire.com/cdn/shop/files/50250_aduro_23_deatil_5.jpg?v=1787573882"
+    ]
+  },
+  {
+    "variant": "contura:contura-520t-style",
+    "page": "https://www.contura.eu/sv-se/kamin/taljstenskamin/contura-520t-style",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/325628/storage/MDAzMjU2MjgvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTc5Njkx",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/324758/storage/MzI0NzU4LzAvdGh1bWJuYWlsLy8vNTAzNTc5NjU3"
+    ]
+  },
+  {
+    "variant": "jotul:B30049347",
+    "page": "https://www.jotul.com/se/produkter/braskaminer/jotul-f-520",
+    "date": "2026-12-21",
+    "urls": [
+      "https://cdn.sanity.io/images/7yge4kng/production/0a0eebfc5d15fcb53443c6421c0e81d4244c6983-1000x1000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/db644f380e45f427ff3fa22a746c4cef3f0dddb4-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/f25077cd5812d4edf173604eaa5e51fea430177e-3000x1877.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/2af763d5987d91fdb91ef619f852e8bc6c60ac73-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/bb8ef1cf366931acc5bca7cbb5fd6ad30023bb8d-1600x847.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/ccaa110fb27a716146a4a018274dee4900420051-3000x1692.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/c4cd5253ffc66103611e11e9687f16b82dffb24a-3000x2000.jpg"
+    ]
+  },
+  {
+    "variant": "nordpeis:murspis-eldstad/davos-u",
+    "page": "https://www.nordpeis.com/se/murspis-eldstad/davos-u",
+    "date": "2026-12-21",
+    "caption": "Davos U High",
+    "urls": [
+      "https://assetstore.nordpeis.com/hcms/v2.4/entity/dam/326927/storage/MDAzMjY5MjcvMC9wcmV2aWV3Ly8vNDk4ODk2Mzc5",
+      "https://assetstore.nordpeis.com/hcms/v2.4/entity/dam/325496/storage/MDAzMjU0OTYvMC9wcmV2aWV3Ly8vNDk4ODk2MzE1"
+    ]
+  },
+  {
+    "variant": "contura:contura-810w-style",
+    "page": "https://www.contura.eu/sv-se/kamin/braskamin/contura-810w-style",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/327201/storage/MDAzMjcyMDEvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTM5NjUx",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/327205/storage/MDAzMjcyMDUvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTM5NjI2",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/327231/storage/MDAzMjcyMzEvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTM5NTg2",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/327199/storage/MzI3MTk5LzAvdGh1bWJuYWlsLy8vNTAzNTM5NTYz"
+    ]
+  },
+  {
+    "variant": "aduro:50291",
+    "page": "https://adurofire.com/sv-se/products/aduro-9",
+    "date": "2026-12-21",
+    "urls": [
+      "https://adurofire.com/cdn/shop/files/50291_aduro_9_fritlagt_1.jpg?v=1796890681",
+      "https://adurofire.com/cdn/shop/files/50291_aduro_9_5.jpg?v=1796890682",
+      "https://adurofire.com/cdn/shop/files/50291_aduro_9_6.jpg?v=1787705429",
+      "https://adurofire.com/cdn/shop/files/50291_aduro_9_1.jpg?v=1787522479",
+      "https://adurofire.com/cdn/shop/files/50291_aduro_9_detalje_1.jpg?v=1796890682",
+      "https://adurofire.com/cdn/shop/files/50291_aduro_9_fritlagt_2.jpg?v=1787573881",
+      "https://adurofire.com/cdn/shop/files/50291_aduro_9_fritlagt_1_96dd547d-2f94-470c-8f44-e40f708ec088.jpg?v=1787573881",
+      "https://adurofire.com/cdn/shop/files/50291_aduro_9_fritlagt_3.jpg?v=1787573881",
+      "https://adurofire.com/cdn/shop/files/50291_aduro_9_fritlagt_4.jpg?v=1787573881"
+    ]
+  },
+  {
+    "variant": "josef-davidssons:106300001",
+    "page": "https://josefdavidssons.se/produkt/vedspisar-och-kaminer/oden-6300-stralningskamin/",
+    "date": "2026-12-21",
+    "urls": [
+      "https://josefdavidssons.se/wp-content/uploads/2015/04/josefdavidssons_oden6300_stra%CC%8Alningskamin_produkt_web.jpg",
+      "https://josefdavidssons.se/wp-content/uploads/2015/04/106300001_Oden_6300_I_webb.jpg",
+      "https://josefdavidssons.se/wp-content/uploads/2015/04/106300001_Oden_6300_II_webb.jpg",
+      "https://josefdavidssons.se/wp-content/uploads/2015/04/106300001_Oden_6300_III_webb.jpg"
+    ]
+  },
+  {
+    "variant": "jotul:B30059879",
+    "page": "https://www.jotul.com/se/produkter/braskaminer/jotul-f-100-eco-2-ll",
+    "date": "2026-12-21",
+    "urls": [
+      "https://cdn.sanity.io/images/7yge4kng/production/5963f807540a1a4d4f428d80d1c80afcbd171a66-1000x1000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/3d4062829ad232d6815f427da72227ab7a4d244b-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/729e3fda264f694237822e1965727e598b600e8f-1600x1052.jpg"
+    ]
+  },
+  {
+    "variant": "aduro:50541",
+    "page": "https://adurofire.com/sv-se/products/aduro-14",
+    "date": "2026-12-21",
+    "urls": [
+      "https://adurofire.com/cdn/shop/files/50541_aduro_14_fritlagt_1_033c5261-1309-4b4d-bd73-ad18116f04b4.jpg?v=1796889730",
+      "https://adurofire.com/cdn/shop/files/50541_aduro_14_1.jpg?v=1796889729",
+      "https://adurofire.com/cdn/shop/files/50541_aduro_14_details_1.jpg?v=1787556715",
+      "https://adurofire.com/cdn/shop/files/50541_aduro_14_details_2.jpg?v=1787556715"
+    ]
+  },
+  {
+    "variant": "contura:contura-590-style",
+    "page": "https://www.contura.eu/sv-se/kamin/braskamin/contura-590-style",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/917274/storage/MDA5MTcyNzQvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNTgxODM0",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/917271/storage/OTE3MjcxLzAvdGh1bWJuYWlsLy8vNTAzNTgxNzM5"
+    ]
+  },
+  {
+    "variant": "jotul:B30067015",
+    "page": "https://www.jotul.com/se/produkter/braskaminer/jotul-f-200-v2",
+    "date": "2026-12-21",
+    "urls": [
+      "https://cdn.sanity.io/images/7yge4kng/production/3be79a8cebb8510d8cf5a6159fb04ede3a01b8fd-1000x1000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/48d43faa1967ae2c0518c642a7f90aae53939d29-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/b8f5f01b6018898271517d88c6e5f4864580ef50-1600x800.jpg"
+    ]
+  },
+  {
+    "variant": "nordpeis:braskamin/duo-1",
+    "page": "https://www.nordpeis.com/se/braskamin/duo-1",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstore.nordpeis.com/hcms/v2.4/entity/dam/326652/storage/MDAzMjY2NTIvMC9wcmV2aWV3Ly8vNDk4ODIzMzcy",
+      "https://assetstore.nordpeis.com/hcms/v2.4/entity/dam/328030/storage/MDAzMjgwMzAvMC9wcmV2aWV3Ly8vNDk4ODIzMTM2"
+    ]
+  },
+  {
+    "variant": "contura:contura-210",
+    "page": "https://www.contura.eu/sv-se/kamin/braskamin/contura-210",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/870511/storage/MDA4NzA1MTEvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzMzg0MzU2",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/870506/storage/ODcwNTA2LzAvdGh1bWJuYWlsLy8vNTAzMzg0MzAx"
+    ]
+  },
+  {
+    "variant": "jotul:B21050459",
+    "page": "https://www.jotul.com/se/produkter/braskaminer/jotul-f-305-ll",
+    "date": "2026-12-21",
+    "urls": [
+      "https://cdn.sanity.io/images/7yge4kng/production/a2b1fcd4fe111dad59d059c975d4ef04d28ff449-1001x1000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/1e4938fe3cdfc21e96a933d5855f8d43f18fb10a-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/57eb380e260f10b070f0ee7f422d08ba0d050dda-3000x2122.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/19a646dbf541c5bb693483e1a545d41c8fa10d39-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/903d4de9531534bf43a7079ee82687b90f4ed9db-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/49d1aff659504a7955b0831a9605012b73a197ab-1000x1700.png"
+    ]
+  },
+  {
+    "variant": "josef-davidssons:101896003/1",
+    "page": "https://josefdavidssons.se/produkt/vedspisar-och-kaminer/josef-davidssons-smalandsspisen-1896-toppansluten/",
+    "date": "2026-12-21",
+    "urls": [
+      "https://josefdavidssons.se/wp-content/uploads/2022/12/101896001-1.jpeg",
+      "https://josefdavidssons.se/wp-content/uploads/2022/12/P1012694-kopiera.jpg",
+      "https://josefdavidssons.se/wp-content/uploads/2022/12/P1012698-kopiera.jpg",
+      "https://josefdavidssons.se/wp-content/uploads/2022/12/josefdavidssons-hemma-hos-johanna-34-kopiera.jpg",
+      "https://josefdavidssons.se/wp-content/uploads/2015/04/josefdavidssons-smalandsspisen1896-4-1x1-1.jpg",
+      "https://josefdavidssons.se/wp-content/uploads/2015/04/josef-davidssons-sma%CC%8Alandsspisen-1896-2.jpg"
+    ]
+  },
+  {
+    "variant": "aduro:50215",
+    "page": "https://adurofire.com/sv-se/products/aduro-1-1",
+    "date": "2026-12-21",
+    "urls": [
+      "https://adurofire.com/cdn/shop/files/50215_aduro_1.1_fritlagt_1.jpg?v=1796889689",
+      "https://adurofire.com/cdn/shop/files/50215_aduro_1.1_1.jpg?v=1796889689",
+      "https://adurofire.com/cdn/shop/files/50215_aduro_1.1_detail_1.jpg?v=1787573884"
+    ]
+  },
+  {
+    "variant": "contura:contura-620t-style",
+    "page": "https://www.contura.eu/sv-se/kamin/taljstenskamin/contura-620t-style",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/325762/storage/MDAzMjU3NjIvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNDk4NTgz",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/324976/storage/MzI0OTc2LzAvdGh1bWJuYWlsLy8vNTAzNDk4NTQ0"
+    ]
+  },
+  {
+    "variant": "jotul:B30058691",
+    "page": "https://www.jotul.com/se/produkter/braskaminer/jotul-f-500-eco",
+    "date": "2026-12-21",
+    "urls": [
+      "https://cdn.sanity.io/images/7yge4kng/production/736a84bad4725eeaa63a14d962e4cea3cf843c56-1000x1000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/94609b89d9388d939e07507c81dc948dd2cbd6f3-1000x1700.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/a2a64660352828b4602d8e8c8db7e00a2c11c120-3000x1779.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/7affaa39cc128b2aa1c6aa7836c112a8898773e4-1600x1402.jpg"
+    ]
+  },
+  {
+    "variant": "morso:produkt/morso-7843",
+    "page": "https://www.nspab.se/produkt/morso-7843/",
+    "date": "2026-12-21",
+    "urls": [
+      "https://www.nspab.se/wp-content/uploads/2024/01/7843.jpg"
+    ]
+  },
+  {
+    "variant": "aduro:50299",
+    "page": "https://adurofire.com/sv-se/products/aduro-9-5",
+    "date": "2026-12-21",
+    "urls": [
+      "https://adurofire.com/cdn/shop/files/50299_aduro_9.5_fritlagt_1.jpg?v=1795182427",
+      "https://adurofire.com/cdn/shop/files/50299_aduro_9.5_1.jpg?v=1793347250",
+      "https://adurofire.com/cdn/shop/files/50299_aduro_9.5_detail_1.jpg?v=1787573883",
+      "https://adurofire.com/cdn/shop/files/50299_aduro_9.5_detail_2.jpg?v=1787573883",
+      "https://adurofire.com/cdn/shop/files/50299_aduro_9.5_detail_3.jpg?v=1787573884"
+    ]
+  },
+  {
+    "variant": "jotul:B30049128",
+    "page": "https://www.jotul.com/se/produkter/braskaminer/jotul-f-135",
+    "date": "2026-12-21",
+    "urls": [
+      "https://cdn.sanity.io/images/7yge4kng/production/1972fbc05c068b46fb084d686f98337d7a437f72-1000x1000.jpg",
+      "https://cdn.sanity.io/images/7yge4kng/production/57139bcbee85226aa1397bd6a300555d5062973c-1847x3141.png",
+      "https://cdn.sanity.io/images/7yge4kng/production/c309756bd2ad90b232de03c9bb546ed679ed0d97-3000x2254.jpg"
+    ]
+  },
+  {
+    "variant": "contura:contura-410t",
+    "page": "https://www.contura.eu/sv-se/kamin/taljstenskamin/contura-410t",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/917186/storage/MDA5MTcxODYvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzMzk5OTAx",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/917180/storage/OTE3MTgwLzAvdGh1bWJuYWlsLy8vNTAzMzk5NTc5"
+    ]
+  },
+  {
+    "variant": "contura:contura-330g",
+    "page": "https://www.contura.eu/sv-se/kamin/braskamin/contura-330g",
+    "date": "2026-12-21",
+    "urls": [
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/327337/storage/MDAzMjczMzcvMC9wYW5lbC1tZWdhLTc2N3g3NjctanBnLy8vNTAzNDAxNTMy",
+      "https://assetstorecontura.nibe.se/hcms/v2.4/entity/dam/324725/storage/MzI0NzI1LzAvdGh1bWJuYWlsLy8vNTAzNDAxNTIy"
+    ]
+  }
+]

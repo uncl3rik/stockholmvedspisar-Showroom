@@ -1,85 +1,198 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import type { KariConstruction } from '@/data/kari-construction';
-import { designHref, designSteps, parseArea, placementLabels, visualizationNotice, type Placement, type DesignPreferences } from '@/lib/fireplace-design';
-import { draftContactHref } from '@/lib/design-draft';
-import { powerGuidance } from '@/lib/eldstad/room';
-import DraftLink from './draft-link';
-import { ShowroomImage } from '../showroom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { parseArea, placementLabels, visualizationNotice, type Placement, type DesignPreferences } from '@/lib/fireplace-design';
+import { draftFromHref } from '@/lib/saved-drafts';
+import { studioEvent } from '@/lib/studio-events';
 import { calculateGeometry, dimensionLimits, type EnclosureDimensions } from '@/lib/eldstad/geometry';
-import { colors, finishes, enclosureSummary, readEnclosure, updateEnclosure, visualPreferences, type EnclosureConfig } from '@/lib/eldstad/configuration';
-import { Arrow } from '../ui-icons';
+import { colors, finishes, type EnclosureConfig } from '@/lib/eldstad/configuration';
+import { changeSketch, cm, createSketch, describe, inserts, overallSize, sketchHref, type Sketch } from '@/lib/eldstad/studio';
+import { Header } from '../guide/navigation';
+import { Icon } from '../guide/icons';
+import type { Brand } from '@/lib/guide';
+import QuoteForm from '../quote-form';
 import EnclosureViewer from './enclosure-viewer';
-import { MeasureControl, ProfileControls, PortalControls, ShelfControls, WoodControls } from './enclosure-modules';
+import SketchLibrary from './sketch-library';
+import { DetailControl, MeasureControl, ProfileControls, PortalControls, ShelfControls, WoodControls } from './enclosure-modules';
 
-const dimensionLabels: Record<keyof EnclosureDimensions, string> = { width: 'Bredd', height: 'Höjd', depth: 'Djup', plinth: 'Sockelhöjd' };
+const dimensions = { width:'Bredd', height:'Höjd', depth:'Djup', plinth:'Sockelhöjd' };
+const glass = {front:'Fram',left:'Fram + vänster',right:'Fram + höger',both:'Tre sidor'};
+const keys = <T extends object>(o:T) => Object.keys(o) as (keyof T)[];
+type Props = {brands:Brand[]; initialId:string; initialPreferences:DesignPreferences; initialQuote:boolean};
 
-export default function EnclosureEditor({ modelSlug, variantId, variantName, data, initialPreferences, step = 'utforande', power, referenceAssetId }: {modelSlug: string; variantId: string; variantName: string; data: KariConstruction; initialPreferences: DesignPreferences; step?: 'utforande' | 'rum'; power?: string; referenceAssetId: string}) {
-  const [config, setConfig] = useState(() => readEnclosure(data, initialPreferences));
-  const [placement, setPlacement] = useState(initialPreferences.placering);
-  const [areaText, setAreaText] = useState(initialPreferences.kvm ?? '');
+export default function EnclosureEditor({brands,initialId,initialPreferences,initialQuote}:Props) {
+  const [sketch,setSketch] = useState(()=>createSketch(initialId,initialPreferences));
+  const [previous,setPrevious] = useState<Sketch>();
+  const [note,setNote] = useState('');
+  const [areaText,setArea] = useState(initialPreferences.kvm?.replace('.',',') ?? '');
+  const [placement,setPlacement] = useState(initialPreferences.placering);
+  const [quote,setQuote] = useState(initialQuote);
+  const [sent,setSent] = useState(false);
+  const [sending,setSending] = useState(false);
+  const [mode,setMode] = useState<'examples'|'save'>('save');
+  const dialog = useRef<HTMLDialogElement>(null);
+  const capture = useRef<(() => string) | null>(null);
+  const started = useRef(false);
+  const {insert,config} = sketch;
+  const data = insert.construction;
+  const portal = config.profile === 'portal';
+  const geometry = calculateGeometry(data,config);
+  const size = overallSize(config);
   const area = parseArea(areaText);
-  const areaInvalid = Boolean(areaText.trim()) && area === null;
-  const roomStep = step === 'rum';
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const preferences = useMemo(() => ({ ...initialPreferences, ...(config ? visualPreferences(config) : {}), placering: placement, kvm: area?.toString() }), [initialPreferences, config, placement, area]);
-  const currentHref = designHref(step, modelSlug, variantId, preferences);
-  useEffect(() => {
-    timer.current = setTimeout(() => { window.history.replaceState(null, '', currentHref); timer.current = null; }, 300);
-    return () => { if(timer.current) clearTimeout(timer.current); };
-  }, [currentHref]);
-  const [adjustment, setAdjustment] = useState('');
-  const update = (patch: Partial<EnclosureConfig>) => {
-    if (!config) return;
-    const {config:next,adjusted} = updateEnclosure(data,config,patch.profile === 'portal' && config.profile !== 'portal' ? {...patch, plinth: Math.max(240, config.plinth), finish: 'puts', color: 'sand'} : patch);
-    if (!next) return;
-    setAdjustment(adjusted.length ? 'För att ge plats har vi anpassat '+adjusted.map(key=>dimensionLabels[key].toLowerCase()+' till '+next[key]+' mm').join(', ')+'.' : '');
-    setConfig(next);
-  };
-  const geometry = config ? calculateGeometry(data, config) : null;
-  const link = (step: 'insats' | 'utforande' | 'rum') => designHref(step, modelSlug, variantId, preferences);
-  return <div className="design-page shell enclosure-page" onClickCapture={e => { if(e.target instanceof Element && e.target.closest('a') && timer.current) clearTimeout(timer.current); }}>
-    <header className="design-heading"><p className="eyebrow">DIN ELDSTAD / STEG {roomStep ? '03' : '02'}</p><h1>{roomStep ? 'Eldstaden i rummet.' : 'Formen runt elden.'}</h1><p className="control-help">Endast för inspiration – inte ett bygg- eller installationsunderlag.</p></header>
-    <nav className="design-steps" aria-label="Designsteg">{designSteps.map((item,i) => <Link key={item.id} href={link(item.id)} aria-current={item.id === step ? 'step' : undefined}><span>0{i+1}</span>{item.label}</Link>)}</nav>
-    <div className="enclosure-layout"><div className="enclosure-stage"><EnclosureViewer data={data} config={config} room={roomStep ? { area, placement } : undefined}/>
-      <div className="insert-reference"><ShowroomImage assetId={referenceAssetId} sizes="120px"/><div><p className="eyebrow">VALD INSATS / {data.glbPath ? '3D-MODELL' : 'SCHEMATISK 3D'}</p><strong>{variantName}</strong><p>{data.dimensionsMm ? `Insats B × H × D: ${data.dimensionsMm.width} × ${data.dimensionsMm.height} × ${data.dimensionsMm.depth} mm` : 'Insatsens mått saknas'}</p>{config && <p>Omramning: {config.width} × {config.height} × {config.depth} mm</p>}<p className="control-help">{data.dimensionsStatus === 'verified' ? 'Yttermått från tillverkaren.' : 'Insatsens mått är preliminära.'} Insatsen behåller sin storlek när du ändrar omramningen. Illustrationen visar proportionerna; glas, ram och detaljer är schematiska.</p></div></div>
-      <p className="scene-caption-note">{visualizationNotice}</p>{roomStep && <p className="scene-caption-note">Rummet visas som en kvadratisk principskiss, utan verifierade säkerhetsavstånd. {area ? '' : 'Utan rumsyta visas ett exempel på 25 m².'} {placement ? '' : 'Välj placering för att spara den; förhandsvisningen utgår från mot vägg.'}</p>}</div>
-      <div className="enclosure-sidebar"><section className="enclosure-panel" aria-label={roomStep ? 'Placera i rum' : 'Välj utförande'}>{roomStep && <p className="eyebrow">INSATS / I RUMMET</p>}
-        {geometry?.tooSmall && <div className="enclosure-error" role="alert"><strong>Omramningen är för liten</strong><ul>{geometry.warnings.map(w => <li key={w}>{w}</li>)}</ul></div>}
-        {roomStep && <>
-          <fieldset><legend>Placering</legend><div className="editor-choices">{(Object.keys(placementLabels) as Placement[]).map(value => <button key={value} type="button" aria-pressed={placement === value} onClick={() => setPlacement(value)}>{placementLabels[value]}</button>)}</div></fieldset>
-          <fieldset><legend>Rumsyta</legend><div className="field"><label htmlFor="draft-room-area">Rummets yta i m²</label><input id="draft-room-area" type="text" inputMode="decimal" value={areaText} placeholder="Exempelvis 25" onChange={e => setAreaText(e.target.value)} aria-invalid={areaInvalid} aria-describedby="room-area-feedback"/></div><p id="room-area-feedback" className="control-help">{areaInvalid ? 'Ange 0,01–10 000 m² med högst två decimaler. Det ogiltiga värdet sparas inte.' : 'Rumsytan sparas automatiskt i utkastet.'}</p></fieldset>
-          <div className="enclosure-notice room-guidance" role="status"><strong>Effekt och rumsyta</strong><p>{powerGuidance(area, power)}</p></div>
-        </>}
-        {!roomStep && config && <>
-          <ProfileControls config={config} onChange={update} portalAvailable={!data.tunnel && !data.builtInWoodCompartment}/>
-          <fieldset><legend>{config.profile === 'portal' ? 'Grundkroppens mått' : 'Omramningens yttermått'}</legend><p className="control-help">Dra i reglagen eller skriv ett mått i millimeter. Höjden mäts från golvet.</p>{(Object.keys(dimensionLabels) as (keyof EnclosureDimensions)[]).map(name => <MeasureControl key={name} id={'dimension-'+name} label={dimensionLabels[name]} value={config[name]} {...dimensionLimits[name]} min={name === 'plinth' ? (config.profile === 'portal' ? 160 : dimensionLimits.plinth.min) : Math.max(dimensionLimits[name].min, geometry?.requiredMm?.[name] ?? 0)} onChange={n => update({[name]: n})}/>)}</fieldset>
-          <p className="measure-feedback" role="status">{adjustment}</p>
-          {config.profile === 'portal' && <>
-            <p className="control-help module-help">Totalt inklusive sockel: {config.width + 2 * config.plinthExtension} mm brett och {config.depth + config.portalProjection + config.plinthProjection} mm djupt. Portalens sidostycken: {((config.width - (data.dimensionsMm?.width ?? 0) - 2 * (data.fireboard?.thicknessMm ?? 50)) / 2).toLocaleString('sv-SE')} mm vardera.</p>
-            <details className="design-options" open><summary>Portal och sockel</summary><PortalControls config={config} onChange={update}/></details>
-          </>}
-          {config.profile === 'portal' ? <p className="control-help module-help">Grundmodellen har frontglas och integrerad sockel. Välj Rak eller Avtrappad för sidoglas, separat hylla och vedfack.</p> : <>
-          <details className="design-options"><summary>Glasutförande</summary>
-          <fieldset><legend>Glasutförande</legend>{data.sideGlazing ? <><div className="editor-choices">{(['front','side','both'] as const).map(value => <button type="button" key={value} aria-pressed={value === 'side' ? config.glazing === 'left' || config.glazing === 'right' : config.glazing === value} onClick={() => update({glazing:value === 'side' ? 'right' : value})}>{{front:'Framsida',side:'Framsida + en sida',both:'Framsida + båda sidor'}[value]}</button>)}</div>{(config.glazing === 'left' || config.glazing === 'right') && <><p className="control-help">Välj sida, sett framifrån.</p><div className="editor-choices">{(['left','right'] as const).map(value => <button type="button" key={value} aria-pressed={config.glazing === value} onClick={() => update({glazing:value})}>{value === 'left' ? 'Vänster' : 'Höger'}</button>)}</div></>}</> : <p className="control-help">Frontglas. Den stående insatsen har täckta sidor.</p>}</fieldset>
-          </details>
-          <details className="design-options"><summary>Hylla och vedfack</summary>
-          <ShelfControls config={config} onChange={update}/>
-          <WoodControls config={config} onChange={update} builtIn={data.builtInWoodCompartment}/>
-          </details>
-          </>}
-          <details className="design-options"><summary>Ytskikt och kulör</summary>
-          <fieldset><legend>Ytskikt</legend><div className="editor-choices editor-finishes">{(Object.keys(finishes) as (keyof typeof finishes)[]).map(value => <button type="button" key={value} aria-pressed={config.finish === value} onClick={() => update({finish:value})}>{finishes[value].label}</button>)}</div></fieldset>
-          <fieldset><legend>Kulör</legend><div className="editor-choices">{(Object.keys(colors) as (keyof typeof colors)[]).map(value => <button type="button" className="editor-swatch" key={value} aria-pressed={config.color === value} onClick={() => update({color:value})}><span style={{background:colors[value].hex}}/>{colors[value].label}</button>)}</div></fieldset>
-          </details>
-        </>}
-        <details className="enclosure-notice"><summary>Om mått och konstruktion</summary><strong>{data.dimensionsMm ? data.dimensionsStatus === 'verified' ? 'Produktmått från tillverkaren' : 'Overifierade produktmått' : 'Mått under verifiering'}</strong><p>{data.dimensionsMm ? data.dimensionsStatus === 'verified' ? 'Produktens yttermått är hämtade från tillverkaren. Glas och detaljer är förenklade. Skikten visas som ' + (data.fireboard?.thicknessMm ?? 50) + ' mm. Skissen är inte en verifierad inbyggnadskonstruktion; ventilation och säkerhetsavstånd behöver kontrolleras.' : 'Källans mått har preliminärt räknats om från cm till mm. Inbyggnadskrav är inte verifierade. Brandskivor visas som 50 mm när verifierad uppgift saknas.' : 'Mått saknas för denna variant. Välj en annan insats för att prova 3D-skissen.'}</p></details>
-      </section>
-      <aside className="design-summary enclosure-summary" aria-label="Ditt val"><p className="eyebrow">DITT UTKAST</p><h3>{variantName}</h3><dl><div><dt>Omramning</dt><dd>{config ? enclosureSummary(config) : 'Mått under verifiering'}</dd></div><div><dt>Rumsyta</dt><dd>{preferences.kvm ? preferences.kvm.replace('.',',')+' m²' : 'Inte angiven'}</dd></div><div><dt>Placering</dt><dd>{placement ? placementLabels[placement] : 'Inte vald'}</dd></div></dl></aside>
-      <div className="design-stage-actions"><Link href={link(roomStep ? 'utforande' : 'insats')} className="line-link">{roomStep ? 'Till utförande' : 'Byt insats'}</Link><Link href={roomStep ? draftContactHref(modelSlug, variantId, preferences) : link('rum')} className="button dark">{roomStep ? 'Skicka mitt utkast' : 'Till placering'} <Arrow/></Link></div>
-      <DraftLink href={currentHref}/>{roomStep && <p className="control-help">Nästa steg öppnar kontaktformuläret. Du väljer själv om utkastet ska följa med.</p>}
-    </div></div>
-  </div>;
-}
+  const invalid = !!areaText.trim() && !area;
+  const prefs = {...initialPreferences,placering:placement,kvm:area?.toString()};
+  const href = sketchHref(sketch,prefs);
+  const draft = useMemo(()=>draftFromHref(href)!,[href]);
 
+  useEffect(()=>{
+    // Preserve campaign parameters on the landing page. Share only the normalized sketch.
+    const timer=setTimeout(()=>{
+      if (!started.current) return;
+      const url = new URL(window.location.href);
+      const params = new URL(href,url).searchParams;
+      for (const key of ['kvm','placering','offert']) url.searchParams.delete(key);
+      params.forEach((value,key)=>url.searchParams.set(key,value));
+      window.history.replaceState(null,'',url);
+    },180);
+    return ()=>clearTimeout(timer);
+  },[href]);
+
+  function begin() {
+    if (!started.current) studioEvent('design_started');
+    started.current=true;
+  }
+  function apply(next:Sketch, message='') {
+    if (sketchHref(next,prefs) === href) return;
+    begin();
+    setPrevious(sketch);
+    setSketch(next);
+    setNote(message);
+  }
+  function update(patch:Partial<EnclosureConfig>, nextInsert=insert) {
+    const next=changeSketch(sketch,patch,nextInsert);
+    apply(next.sketch,next.message);
+  }
+  function show(which:'save'|'examples') {
+    setMode(which);
+    dialog.current?.showModal();
+  }
+  function switchPanel(open:boolean) {
+    if (sending) return;
+    if (open && !quote) { begin(); studioEvent('quote_opened'); }
+    if (!open) setSent(false);
+    setQuote(open);
+    window.scrollTo({top:0,behavior:'instant'});
+    requestAnimationFrame(()=>document.getElementById('studio-title')?.focus({preventScroll:true}));
+  }
+  return <>
+    <Header brands={brands} studio={{onContact:()=>switchPanel(true),onEdit:()=>switchPanel(false)}}/>
+    <main id="main" className="sv sv-wrap studio">
+      <div className="studio-top">
+        <div>
+          <p className="sv-kicker">Designstudio</p>
+          <h1 className="rubrik" id="studio-title" tabIndex={-1}>{quote?
+            (sent?'Förfrågan skickad':<>Be om <em>prisförslag</em></>):<>Designa din <em>eldstad</em></>}</h1>
+        </div>
+        <div className="studio-toolbar">
+          {!quote && <button type="button" onClick={()=>show('examples')}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.6" aria-hidden="true">
+              <path d="M12 2 1.5 7.5 12 13l10.5-5.5L12 2ZM2 12l10 5.3L22 12M2 16.5l10 5.3 10-5.3"/>
+            </svg>Prova en stil
+          </button>}
+          {quote && <button type="button" className="studio-back" disabled={sending} onClick={()=>switchPanel(false)}>
+            <Icon/>{sent?'Tillbaka till skissen':'Ändra min skiss'}
+          </button>}
+          <button type="button" onClick={()=>show('save')}>
+            <svg width="17" height="19" viewBox="0 0 20 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 3h14v18l-7-5-7 5z"/></svg>Spara & dela
+          </button>
+        </div>
+      </div>
+      <div className="studio-main">
+        <EnclosureViewer sketch={sketch} capture={capture} room={{area,placement}}/>
+        <section hidden={quote} className="studio-panel" aria-label="Designval">
+          <div className="studio-first">
+            <h2>Insats</h2>
+            <button type="button" disabled={!previous} onClick={()=>{if(previous)setSketch(previous);setPrevious(undefined);setNote('');}}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12h-2"/></svg>Ångra
+            </button>
+          </div>
+          <fieldset aria-label="Insats">
+            <div className="insert-choices">
+              {inserts.map(v=><button type="button" key={v.id} aria-pressed={insert.id===v.id} onClick={()=>{if(insert!==v)update({},v);}}>
+                <svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true">
+                  {v.slug==='liggande'?<rect x="1" y="4" width="26" height="16" rx="2"/>:<rect x="6" y="1" width="16" height="22" rx="2"/>}
+                  <path className="studio-flame" d="M13 17c-4-1-3-4-2-6 0 1 1 2 1 2 2-2 2-4 1-6 3 2 3 4 3 5l1-2c2 4 1 6-2 7 1-1 0-3-1-4 0 2-2 2-1 4Z"/>
+                </svg>{v.name}
+              </button>)}
+            </div>
+          </fieldset>
+          <ProfileControls config={config} onChange={update}/>
+          <div className="studio-finish">
+            <label>Material<span className="studio-select"><select value={config.finish} onChange={e=>update({finish:e.target.value as EnclosureConfig['finish']})}>
+              {keys(finishes).map(k=><option key={k} value={k}>{finishes[k].label}</option>)}
+            </select><Icon name="down" size={16}/></span></label>
+            <fieldset><legend>Färg <span>{colors[config.color].label}</span></legend>
+              <div className="palette">{keys(colors).map(k=><button type="button" key={k} aria-label={colors[k].label}
+                aria-pressed={config.color===k} onClick={()=>update({color:k})}>
+                <span style={{background:colors[k].hex,color:k==='svart'?'white':'black'}}>{config.color===k&&<Icon name="check" size={18}/>}</span>
+              </button>)}</div>
+            </fieldset>
+          </div>
+          {note && <p className="studio-warning" role="status">{note}</p>}
+          {geometry.tooSmall && <p role="alert" className="studio-warning">{geometry.warnings.join(' ')}</p>}
+          <div className="studio-options">
+            <details name="options"><summary>{portal?'Portal och sockel':'Glas, hylla och vedfack'}</summary>
+              {portal ? <>
+                <p>Portalen har frontglas och integrerad sockel. Välj Rak eller Avtrappad för hylla och vedfack.</p>
+                <PortalControls config={config} onChange={update}/>
+              </> : <>
+                {data.sideGlazing ? <fieldset><legend>Glas sett framifrån</legend>
+                  <div className="editor-choices">{keys(glass).map(k=><button type="button" key={k} aria-pressed={config.glazing===k} onClick={()=>update({glazing:k})}>{glass[k]}</button>)}</div>
+                </fieldset> : <p>Den stående insatsen har frontglas.</p>}
+                <ShelfControls config={config} onChange={update}/>
+                <WoodControls config={config} onChange={update} builtIn={data.builtInWoodCompartment}/>
+              </>}
+            </details>
+            <details name="options"><summary>Mått och placering</summary>
+              <fieldset><legend>Omramningens mått</legend>
+                <p>Höjden mäts från golvet. Hylla och utskjutande delar tillkommer.</p>
+                {keys(dimensions).map((name:keyof EnclosureDimensions)=><MeasureControl key={name} id={'dimension-'+name}
+                  label={dimensions[name]} unit="cm" value={config[name]} max={dimensionLimits[name].max}
+                  min={name==='plinth' ? (portal ? 160 : 0) : Math.max(dimensionLimits[name].min,geometry.requiredMm?.[name]??0)}
+                  onChange={value=>update({[name]:value})}/>)}
+                {config.profile==='stepped' && <DetailControl name="shoulderInset" config={config} onChange={update}/>}
+                <p>Totalt med utstick (B × H × D) {cm(size.width)} × {cm(size.height)} × {cm(size.depth)} cm.</p>
+              </fieldset>
+              <div className="room-inputs">
+                <label>Placering<select value={placement??''} onChange={e=>{begin();setPlacement((e.target.value||undefined) as Placement|undefined);}}>
+                  <option value="">Inte bestämd</option>
+                  {keys(placementLabels).map(k=><option key={k} value={k}>{placementLabels[k]}</option>)}
+                </select></label>
+                <label>Rumsyta (m²)<input inputMode="decimal" placeholder="T.ex. 25" value={areaText} aria-invalid={invalid} onChange={e=>{begin();setArea(e.target.value);}}/></label>
+              </div>
+              {invalid && <p role="alert">Ange 0,01–10 000 m² med högst två decimaler. Ogiltig yta följer inte med.</p>}
+              <p>Rummet visas som en kvadrat. Utan egna val visas ett exempel mot vägg i ett rum på 25 m². Vi hjälper dig att bedöma värmebehovet.</p>
+              <Link href={'/kollektion/'+insert.slug} target="_blank" className="studio-link">Insatsens produktmått och effekt ↗</Link>
+            </details>
+          </div>
+          <div className="studio-action">
+            <button type="button" className="sv-btn" onClick={()=>switchPanel(true)}>Be om prisförslag
+              <Icon size={20}/>
+            </button>
+            <p>En idéskiss räcker. Vi går igenom måtten med dig.</p>
+          </div>
+        </section>
+        <section hidden={!quote} className="studio-panel studio-quote sv-contact" aria-labelledby="studio-title">
+          <QuoteForm active={quote} design={draft} description={describe(sketch,prefs)} onSending={setSending} onDelivered={()=>setSent(true)}/>
+        </section>
+      </div>
+      <div className="studio-footer">
+        <details><summary>Om idéskissen och måtten <Icon name="down" size={15}/></summary><p>{visualizationNotice} Glas, material och brandskivor visas schematiskt.</p></details>
+        <Link href="/om-eldstader" target="_blank">Så fungerar det</Link>
+        <Link href="/kontakt" target="_blank">Fråga utan skiss <Icon name="up" size={15}/></Link>
+      </div>
+      <SketchLibrary mode={mode} dialog={dialog} draft={draft} sketch={sketch} capture={capture}
+        openExample={next=>apply(next,'Du provar en färdig stil.')}/>
+    </main>
+  </>;
+}

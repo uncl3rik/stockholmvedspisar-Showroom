@@ -1,2 +1,2 @@
 import { redirect } from 'next/navigation';
-export default function Page() { redirect('/kollektion'); }
+export default function Page() { redirect('/eldstader'); }

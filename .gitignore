@@ -7,4 +7,5 @@ out/
 !.env.example
 *.tsbuildinfo
 .qa/
+.catalog-data/
 .vercel/

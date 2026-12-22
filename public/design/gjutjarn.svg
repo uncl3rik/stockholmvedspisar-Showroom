@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="520" viewBox="0 0 500 520">
+<style>path.fl{transform-box:fill-box;transform-origin:center bottom;animation:fire 2.8s ease-in-out infinite alternate}@keyframes fire{to{transform:scaleY(.9) skewX(3deg)}}@media(prefers-reduced-motion:reduce){path.fl{animation:none}}</style>
+<defs><radialGradient id="warm" cx=".5" cy=".8" r=".65"><stop stop-color="#ff7200"/><stop offset="1" stop-color="#591800" stop-opacity=".1"/></radialGradient></defs>
+<g fill="#17120f" stroke="#a87b4f" stroke-width="4"><path d="M92 399h44l-30 98H66zM408 399h-44l30 98h40z"/><rect x="55" y="120" width="390" height="322" rx="25"/><rect x="35" y="106" width="430" height="23" rx="10"/><path d="M88 343V234C88 123 412 123 412 234V343Z" fill="#231b16"/><circle cx="250" cy="396" r="20"/></g><path stroke="#a87b4f" stroke-width="8" d="M180 397h30m80 0h30"/>
+<g transform="translate(250,200) scale(1 1)">
+<rect x="-136" y="0" width="272" height="138" rx="10" fill="url(#warm)"/>
+<path class="fl" fill="#ff7200" d="M-91 128Q-70 47 -69 51L-28 91Q-38 50 0 2Q2 53 37 78L68 38Q67 70 95 128Z"/>
+<path class="fl" fill="#ffc18d" d="M-55 130Q-22 60 -23 62L-6 103L32 52L50 130Z"/>
+<rect x="-107" y="117" width="214" height="18" rx="9" fill="#7a3a28"/><ellipse cx="0" cy="132" rx="80" ry="6" fill="#ff9b3d"/>
+</g></svg>

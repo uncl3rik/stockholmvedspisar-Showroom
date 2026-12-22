@@ -1,4 +1,4 @@
-const fs = require('fs');
+const fs = process.getBuiltinModule('node:fs');
 fs.mkdirSync('public/images/inserts', { recursive: true });
 for (const [slug,w,h,d] of [['liggande',735,530,365],['staende',480,550,350]]) {
  const s=.45, width=w*s, height=h*s, dx=d*s*.45, dy=-d*s*.28;

@@ -1,3 +1,14 @@
+# Stockholm Vedspisar – eldstadsguide
+
+Starta lokalt med `pnpm install` och `pnpm dev`. Använd Node 22.13+ för utveckling och tester. Öppna [startsidan](http://127.0.0.1:3000/).
+
+[Katalogen](http://127.0.0.1:3000/eldstader) visar den senaste exporterade versionen av [produktregistret](catalog/README.md). Kör `pnpm catalog:import` för att uppdatera databasen, arbetsöversikten och `src/data/guide.json` från de lokala källorna. Utvecklingsservern och produktionsbygget kan köras direkt med den sparade exporten. Testa med `pnpm test:catalog`, `pnpm build` och därefter `pnpm seo:audit`. Läs [SEO-planen och lanseringskontrollen](docs/seo.md).
+
+[Designstudion](http://127.0.0.1:3000/designa) erbjuder två insatsformat, tre grundformer, en 3D-vy, lokala skisser och prisförfrågningar via mejl. Läs [designflödet](DESIGN-FLOW.md) och [kontakt, delning och mätning](docs/contact.md) för aktuella inställningar och tester.
+
+<details>
+<summary>Tidigare butiks- och katalogversioner, inklusive bildkällor och importskript</summary>
+
 # Stockholm Vedspisar .se — Kratki Pro shop & showroom
 
 The new stockholmvedspisar.se project, built with Next.js App Router, TypeScript, React and Tailwind CSS. The existing published stockholmvedspisar.shop site remains separate and unchanged. No redirect from .shop is planned.
@@ -93,3 +104,5 @@ The supplied logo is used without alteration. The shared shop theme uses its ora
 The current public experience supersedes the earlier stove-shop direction above. The current design-sketch catalogue contains only KARI and its eight variants. The main flow is /designa: choose a KARI variant, select square/rectangular enclosure shape and desired top/rear connection, then save room area in m². The old showroom routes redirect there. Source records for the removed freestanding range remain internal.
 
 See DESIGN-FLOW.md for the versioned design contract, URL state, eligibility rules and the implementation boundary for future enclosure geometry, materials and room placement. The design flow remains a sketch. Preferences persist in the URL; measured geometry, construction compatibility, exact room placement, checkout and project storage are not connected.
+
+</details>

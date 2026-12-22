@@ -1,3 +1,11 @@
 import Link from 'next/link';
-import { Arrow } from '@/components/ui-icons';
-export default function NotFound(){return <section className="notice shell"><p className="eyebrow">404 / SIDAN SAKNAS</p><h1>Sidan finns inte.</h1><p>Utforska våra eldstadsinsatser eller börja med en ny skiss.</p><Link className="button dark" href="/designa">Designa din eldstad <Arrow/></Link></section>}
+import { Icon } from '@/components/guide/icons';
+
+export default function NotFound(){
+  return <div className="sv"><section className="sv-page sv-wrap">
+    <p className="sv-kicker">404</p>
+    <h1>Sidan finns inte</h1>
+    <p className="sv-lead">Sök efter en modell eller välj ett varumärke i katalogen.</p>
+    <Link className="sv-btn" href="/eldstader">Alla eldstäder <Icon/></Link>
+  </section></div>
+}
