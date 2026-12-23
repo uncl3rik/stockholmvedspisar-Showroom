@@ -1,7 +1,7 @@
 import { Trail } from '@/components/guide/trail';
 import { Articles } from '@/components/guide/sections';
 
-export const metadata={title:'Guider till kaminer, vedspisar och spiskassetter',description:'Jämför mått, effekt och priser på braskaminer, vedspisar och spiskassetter. Läs om täljsten, bygglov och anmälan inför installationen.',alternates:{canonical:'/guider'}};
+export const metadata={title:'Guider till kaminer, vedspisar och spiskassetter',description:'Jämför mått, effekt och priser på braskaminer, vedspisar och spiskassetter. Läs om täljsten, bygglov, anmälan och kommunala avgifter.',alternates:{canonical:'/guider'}};
 export default function Page(){
   return <div className="sv"><div className="sv-wrap sv-page">
     <Trail steps={[{name:'Guider'}]}/>

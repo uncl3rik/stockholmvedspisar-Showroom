@@ -8,6 +8,7 @@ import { available } from '@/lib/guide-data';
 import { Trail } from '@/components/guide/trail';
 import { Icon } from '@/components/guide/icons';
 import { Reading } from '@/components/guide/reading';
+import { FeeSearch } from '@/components/guide/fee-search';
 import { InsertStudy, PriceStudy, SizeStudy } from '@/components/guide/research';
 
 type Props={params:Promise<{slug:string}>};
@@ -28,9 +29,12 @@ async function Editorial({slug}:{slug:string}){
       const matches=available.filter(p=>indexable(p)&&p.source===href);
       return matches.length===1?'](/eldstader/'+matches[0].slug+')':link;
     }));
-  return <Markdown remarkPlugins={[gfm]} components={{
+  const render=(content:string)=><Markdown remarkPlugins={[gfm]} components={{
     table:({children})=><div className="sv-table"><table>{children}</table></div>
-  }}>{text}</Markdown>;
+  }}>{content}</Markdown>;
+  const [before,fees,after]=text.split(/<!-- \/?kommunavgifter -->/);
+  if(!fees)return render(text);
+  return <>{render(before)}<FeeSearch>{render(fees)}</FeeSearch>{render(after)}</>;
 }
 
 export default async function Page({params}:Props){

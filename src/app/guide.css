@@ -285,6 +285,26 @@ body:has(.sv-header) {
   .sv-article .sv-table td:first-child {background:var(--bg)}
   .sv-article .sv-table tr>:nth-child(3):last-child:not([style]) {min-width:165px}
 }
+.sv-fee-search {display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:18px;background:var(--tint);border-radius:var(--r-kort);font-size:16px}
+.sv-fee-search label,.sv-fee-search input {grid-column:1/-1}
+.sv-fee-search label {font-weight:600}
+.sv .sv-article .sv-fees p:first-child {color:var(--sub);font-size:15px;margin-top:10px}
+.sv-fee-search input {width:100%;min-width:0;background:var(--bg);border:1px solid var(--sub);padding:10px 12px;border-radius:6px}
+.sv-fee-search input:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.sv-fee-search [role=status] {color:var(--sub)}
+.sv-fee-search button {text-decoration:underline;color:var(--accent);cursor:pointer}
+.sv-fees h3 {margin-top:28px}
+.sv-fees .sv-table {margin-top:14px}
+.sv-fees .sv-table tr>:nth-child(2) {white-space:nowrap}
+@media (max-width:640px) {
+  .sv-article .sv-fees .sv-table table {display:block}
+  .sv-fees :is(thead,tbody) {display:block}
+  .sv-fees tr:not([hidden]) {display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--rule)}
+  .sv-article .sv-fees .sv-table tr>:is(th,td) {position:static;min-width:0;max-width:none;border:0}
+  .sv-fees tr>:last-child {grid-column:1/-1}
+  .sv-fees th:last-child,.sv-fees td:empty {display:none}
+  .sv-article .sv-fees .sv-table td:last-child {padding-top:0;color:var(--sub)}
+}
 .sv-article .sv-btn {margin-top:25px;padding-block:10px;font-size:16px}
 @media(min-width:1150px){
   .sv-filters {grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}

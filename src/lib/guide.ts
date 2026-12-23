@@ -18,7 +18,7 @@ export const articles = [
   {slug:'jotul-i-520',type:'insatser',title:'Jøtul I 520 – F, FL, FR eller FRL?',summary:'Se var glaset sitter på de fyra insatserna och jämför bredd, djup och frånpris.'},
   {slug:'taljstenskamin-eller-braskamin',type:'taljstenskaminer',title:'Täljstenskamin eller vanlig braskamin?',summary:'Jämför pris och vikt i sex modellpar och se hur mycket värme täljsten kan lagra.'},
   {slug:'contura-810-eller-856',type:'braskaminer',title:'Contura 810 eller 856 – vad är skillnaden?',summary:'Jämför pris, sidoglas och avstånd till brännbar vägg för Contura 810 Style och 856 Style.'},
-  {slug:'bygglov-anmalan-kamin',type:'braskaminer',title:'Behöver man bygglov för kamin?',summary:'Se när du behöver anmäla en eldstad, vad kommunen kan begära och hur avgifterna skiljer sig i fyra kommuner.'},
+  {slug:'bygglov-anmalan-kamin',type:'braskaminer',title:'Bygglov, anmälan och avgifter för kamin',summary:'Behöver du bygglov för en kamin? Sök bland 41 kommuner, jämför avgifter och se vilka handlingar du behöver för att anmäla en eldstad.'},
 ];
 export type Brand = {id:string; name:string; count:number};
 export type Photo={src:string;alt:string};

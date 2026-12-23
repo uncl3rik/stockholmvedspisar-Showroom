@@ -98,6 +98,12 @@ try {
       check(schema['@type']==='WebSite'&&schema.name==='Stockholm Vedspisar'&&schema.url===base+'/','Fel webbplatsnamn eller URL');
       check(schema.creator?.name===siteCreator,'Fel skapare i webbplatsens strukturerade data');
     }
+    if(path==='/guider/bygglov-anmalan-kamin'){
+      const rows=$('#kommunavgifter tbody tr');
+      const names=rows.find('td:first-child a[href^="https://"]').map((_,a)=>$(a).text()).get();
+      check(rows.length>=41&&new Set(names).size===rows.length,path+' saknar kommuner eller källor i sidans HTML');
+      check(/avgifter/i.test($('h1').text())&&/avgifter/i.test($('title').text()),path+' saknar avgifter i rubrik eller titel');
+    }
     if(path==='/guider/jotul-i-520'){
       check($('.sv-glass-series a').length===4&&insert520.every(slug=>hrefs.includes('/eldstader/'+slug)),path+' saknar glasalternativ');
     }
