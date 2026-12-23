@@ -39,14 +39,14 @@ Prioritet	Behov	Sökfras	Underlag	Föreslagen målsida	Status för målsidan	Vad
 1	Produktpris	vad kostar en braskamin	Testformulering	/guider/braskamin-pris	Finns	Visa produktpriser, avgränsning, priskälla och länk till totalkostnad	0	0	–
 1	Produktpris	braskamin under 20000	Testformulering	/guider/braskamin-pris	Finns	Visa produktpriser, avgränsning, priskälla och länk till totalkostnad	0	0	–
 1	Produktpris	billig braskamin	Testformulering	/guider/braskamin-pris	Finns	Visa produktpriser, avgränsning, priskälla och länk till totalkostnad	0	0	–
-1	Spiskassett	öppen spis	Prisjakt, svenskt ordval	/guider/spiskassett-oppen-spis	Ny	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	0	0	–
-1	Spiskassett	kassett till öppen spis	Testformulering	/guider/spiskassett-oppen-spis	Ny	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	0	0	–
-1	Spiskassett	spiskassett	Testformulering	/guider/spiskassett-oppen-spis	Ny	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	14	13	Jøtul C 400 HARMONY
-1	Spiskassett	insats till öppen spis	Testformulering	/guider/spiskassett-oppen-spis	Ny	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	0	0	–
-1	Spiskassett	spiskassett pris	Testformulering	/guider/spiskassett-oppen-spis	Ny	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	0	0	–
-1	Spiskassett	liten spiskassett	Testformulering	/guider/spiskassett-oppen-spis	Ny	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	0	0	–
-1	Spiskassett	kassett öppen spis mått	Testformulering	/guider/spiskassett-oppen-spis	Ny	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	0	0	–
-1	Spiskassett	keddy sk1002 eller sk2002	Testformulering	/guider/spiskassett-oppen-spis	Ny	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	0	0	–
+1	Spiskassett	öppen spis	Prisjakt, svenskt ordval	/guider/spiskassett-oppen-spis	Finns	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	0	0	–
+1	Spiskassett	kassett till öppen spis	Testformulering	/guider/spiskassett-oppen-spis	Finns	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	0	0	–
+1	Spiskassett	spiskassett	Testformulering	/guider/spiskassett-oppen-spis	Finns	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	14	13	Jøtul C 400 HARMONY
+1	Spiskassett	insats till öppen spis	Testformulering	/guider/spiskassett-oppen-spis	Finns	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	0	0	–
+1	Spiskassett	spiskassett pris	Testformulering	/guider/spiskassett-oppen-spis	Finns	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	0	0	–
+1	Spiskassett	liten spiskassett	Testformulering	/guider/spiskassett-oppen-spis	Finns	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	0	0	–
+1	Spiskassett	kassett öppen spis mått	Testformulering	/guider/spiskassett-oppen-spis	Finns	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	0	0	–
+1	Spiskassett	keddy sk1002 eller sk2002	Testformulering	/guider/spiskassett-oppen-spis	Finns	Skilj kassett från inbyggnadsinsats. Visa yttermått och dokumenterade öppningskrav separat	0	0	–
 1	Insatser	spisinsats	Testformulering	/typ/insatser	Finns	Två vägval, befintlig öppen spis och ny inbyggnad. Visa enbart belagda användningar	80	63	Contura i1
 1	Insatser	kamininsats	Testformulering	/typ/insatser	Finns	Två vägval, befintlig öppen spis och ny inbyggnad. Visa enbart belagda användningar	80	63	Contura i1
 1	Insatser	insatskamin	Testformulering	/typ/insatser	Finns	Två vägval, befintlig öppen spis och ny inbyggnad. Visa enbart belagda användningar	0	0	–
@@ -56,8 +56,8 @@ Prioritet	Behov	Sökfras	Underlag	Föreslagen målsida	Status för målsidan	Vad
 1	Jøtul I 520	jötul i 520	Testformulering	/guider/jotul-i-520	Finns	Behåll jämförelsen av de fyra glasalternativen	4	4	Jøtul I 520 F
 1	Jøtul I 520	jotul i520	Testformulering	/guider/jotul-i-520	Finns	Behåll jämförelsen av de fyra glasalternativen	4	4	Jøtul I 520 F
 1	Jøtul I 520	jötul i 520 fl eller fr	Testformulering	/guider/jotul-i-520	Finns	Behåll jämförelsen av de fyra glasalternativen	0	0	–
-1	Contura 800	contura 810 eller 856	Testformulering	/guider/contura-810-eller-856	Ny	Jämför de två grundutförandena på samma villkor. Hänvisa till produktsidor för varianter	0	0	–
-1	Contura 800	skillnad contura 810 och 856	Testformulering	/guider/contura-810-eller-856	Ny	Jämför de två grundutförandena på samma villkor. Hänvisa till produktsidor för varianter	0	0	–
+1	Contura 800	contura 810 eller 856	Testformulering	/guider/contura-810-eller-856	Finns	Jämför de två grundutförandena på samma villkor. Hänvisa till produktsidor för varianter	0	0	–
+1	Contura 800	skillnad contura 810 och 856	Testformulering	/guider/contura-810-eller-856	Finns	Jämför de två grundutförandena på samma villkor. Hänvisa till produktsidor för varianter	0	0	–
 1	Contura 810	contura 810	Testformulering	/eldstader/contura-810-style	Finns	Lyft produktblad och skillnad mot 856. Skilj på 810, 810G och 810W	3	3	Contura 810 Style
 1	Contura 810	contura 810 pris	Testformulering	/eldstader/contura-810-style	Finns	Lyft produktblad och skillnad mot 856. Skilj på 810, 810G och 810W	0	0	–
 1	Contura 810	contura 810 mått	Testformulering	/eldstader/contura-810-style	Finns	Lyft produktblad och skillnad mot 856. Skilj på 810, 810G och 810W	0	0	–
@@ -85,7 +85,7 @@ Prioritet	Behov	Sökfras	Underlag	Föreslagen målsida	Status för målsidan	Vad
 2	Täljsten	täljsten	Prisjakt, svenskt ordval	/typ/taljstenskaminer	Finns	Skilj material från kategori. Komplettera Contura med verifierade produkter från fler märken	31	27	Contura 320T
 2	Täljsten	täljstenskamin	Testformulering	/typ/taljstenskaminer	Finns	Skilj material från kategori. Komplettera Contura med verifierade produkter från fler märken	22	22	Contura 320T
 2	Täljsten	täljstenskamin pris	Testformulering	/typ/taljstenskaminer	Finns	Skilj material från kategori. Komplettera Contura med verifierade produkter från fler märken	0	0	–
-2	Täljsten	täljstenskamin eller braskamin	Testformulering	/typ/taljstenskaminer	Finns	Skilj material från kategori. Komplettera Contura med verifierade produkter från fler märken	0	0	–
+2	Täljsten	täljstenskamin eller braskamin	Testformulering	/guider/taljstenskamin-eller-braskamin	Finns	Skilj material från kategori. Komplettera Contura med verifierade produkter från fler märken	0	0	–
 2	Gjutjärn	gjutjärnskamin	Testformulering	/typ/gjutjarnskaminer	Finns	Verifiera material även hos andra märken. Skilj helgjutet från gjutjärnsdetalj	5	5	Contura 51
 2	Gjutjärn	liten gjutjärnskamin	Testformulering	/typ/gjutjarnskaminer	Finns	Verifiera material även hos andra märken. Skilj helgjutet från gjutjärnsdetalj	0	0	–
 2	Vedlängd	kamin 50 cm ved	Testformulering	/guider/kamin-vedlangd	Ny	Jämför 33, 40 och 50 cm i ett urval med känt värde och visa antalet okända	0	0	–

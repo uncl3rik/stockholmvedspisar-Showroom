@@ -4,7 +4,7 @@ import { once } from 'node:events';
 import { load } from 'cheerio';
 import next from 'next';
 import data from '../src/data/guide.json' with {type:'json'};
-import { indexable } from '../src/lib/guide.ts';
+import { articles, indexable } from '../src/lib/guide.ts';
 import { insert520, measured, priceContext, variants } from '../src/lib/comparison.ts';
 import { inspiration } from '../src/lib/inspiration.ts';
 import { contactEmail, contactHref } from '../src/lib/contact.ts';
@@ -82,6 +82,17 @@ try {
       trails++;
     }
     const hrefs=$('a[href^="/"]').map((_,el)=>$(el).attr('href').split('#')[0]).get();
+    if(path==='/guider'){
+      for(const {slug} of articles){
+        const url='/guider/'+slug;
+        check(sitemap.has(url)&&hrefs.includes(url),'Guide saknas i webbplatskartan eller på /guider '+url);
+      }
+    }
+    if(path.startsWith('/guider/')){
+      for(const href of hrefs){
+        if(/^\/(guider|eldstader)\//.test(href))check(sitemap.has(href.split('?')[0]),path+' länkar till en okänd guide eller modell '+href);
+      }
+    }
     if(path==='/'){
       const schema=JSON.parse($('script[type="application/ld+json"]').first().html()||'{}');
       check(schema['@type']==='WebSite'&&schema.name==='Stockholm Vedspisar'&&schema.url===base+'/','Fel webbplatsnamn eller URL');

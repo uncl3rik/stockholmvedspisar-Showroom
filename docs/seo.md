@@ -31,6 +31,13 @@ Stickprov på svenska sökfrågor från den 21 december 2026. Vi saknar åtkomst
 | 1 | vedspis med ugn, ugnsmått vedspis | [/guider/vedspisar-med-ugn](http://127.0.0.1:3000/guider/vedspisar-med-ugn) | Kontrollera formens bredd mot ugnens mått |
 | 1 | smalspis 30 cm, JD 320 eller Viking 30 | [/guider/smalspis-30-cm](http://127.0.0.1:3000/guider/smalspis-30-cm) | Välj utförande och fråga om pris med rätt handtag |
 | 1 | Jøtul I 520 FL eller FR, glas på tre sidor | [/guider/jotul-i-520](http://127.0.0.1:3000/guider/jotul-i-520) | Välj glassida och kontrollera artikelnumret |
+| 1 | spiskassett till öppen spis | [/guider/spiskassett-oppen-spis](http://127.0.0.1:3000/guider/spiskassett-oppen-spis) | Skilj insatsens mått från öppningen och ramen |
+| 1 | Contura 810 eller 856 | [/guider/contura-810-eller-856](http://127.0.0.1:3000/guider/contura-810-eller-856) | Jämför sidoglas och placering |
+| 2 | hur många kW behöver min kamin | [/guider/hur-manga-kw-kamin](http://127.0.0.1:3000/guider/hur-manga-kw-kamin) | Uppskatta värmebehovet |
+| 2 | täljstenskamin eller braskamin | [/guider/taljstenskamin-eller-braskamin](http://127.0.0.1:3000/guider/taljstenskamin-eller-braskamin) | Jämför vikt och pris |
+| 2 | bygglov och anmälan för kamin | [/guider/bygglov-anmalan-kamin](http://127.0.0.1:3000/guider/bygglov-anmalan-kamin) | Kontrollera åtgärd och avgifter hos kommunen |
+| 2 | kamin utan befintlig skorsten | [/guider/kamin-utan-skorsten](http://127.0.0.1:3000/guider/kamin-utan-skorsten) | Jämför dragning och materialpriser |
+| 2 | gammal skorsten till ny kamin | [/guider/gammal-skorsten-ny-kamin](http://127.0.0.1:3000/guider/gammal-skorsten-ny-kamin) | Förbered frågor om rökkanalen inför besiktningen |
 | 2 | braskaminer, vedspisar, täljstenskaminer | `/typ/[slug]` | Filtrera och spara |
 | 2 | Jøtul, Jötul, Kratki Pro | `/varumarken/jotul`, `/varumarken/kratki` | Välj modell eller gå till arkivet |
 | 2 | specifik modell + mått, pris eller manual | `/eldstader/[slug]` | Kontrollera källa, jämför mått och fråga om modellen |
@@ -51,7 +58,7 @@ Breda produktkategorier och guider har olika uppgifter. Bygg ut den befintliga g
 ## Dag 1–14 · inför lansering
 
 1. **Verksamheten** bekräftar avsändare, vilket område vi arbetar i, vad kontaktformuläret ska leda till och vem som tar emot förfrågningar. Kontrollera avsedd mottagare i Formspree och den alternativa kontaktadressen. Lägg till ansvarig person och kompetens på metodsidan när uppgifterna är godkända.
-2. **Redaktionen** verifierar i första hand pris, mått och länkar för modellurvalet i de fyra guiderna. Kontrollera källans enheter och artikelnummer mot aktuell ritning. Börja med Jøtul F 602 ECO, Morsø 1412, Contura 110, JD 320, Viking 30 och de fem ugnarna. Prioritera egna bilder eller dokumenterat tillstånd från leverantören. Märk bildens exakta modell och utförande. Se [Googles bildråd](https://developers.google.com/search/docs/appearance/google-images/).
+2. **Redaktionen** verifierar i första hand pris, mått och länkar för modellurvalet i guiderna. Kontrollera källans enheter och artikelnummer mot aktuell ritning. Börja med Jøtul F 602 ECO, Morsø 1412, Contura 110, JD 320, Viking 30 och de fem ugnarna. Prioritera egna bilder eller dokumenterat tillstånd från leverantören. Märk bildens exakta modell och utförande. Se [Googles bildråd](https://developers.google.com/search/docs/appearance/google-images/).
 3. **Teknik** bekräftar att `NEXT_PUBLIC_SITE_URL` pekar på avsedd .se-domän. Inventera eventuella befintliga .se-adresser innan byte. Behåll .shop separat enligt projektbeslutet. Om samma material redan finns på flera domäner behöver varje sida en utsedd huvudversion. Kontrollera riktiga gamla länkar innan permanenta omdirigeringar ändras.
 4. Kör kommandona nedan. Kontrollera sedan liveversionens robots.txt, sitemap.xml, HTTP-status och huvudversion bakom eventuell proxy. Verifiera domänen i Search Console, lämna webbplatskartan och inspektera startsidan, en kategori, en sida två, en guide och en produktsida. En [webbplatskarta](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview) underlättar upptäckt. Faktisk indexering kräver uppföljning.
 
@@ -77,6 +84,14 @@ Sajten har befintlig studiomätning. Den kan inte tillskriva förfrågningar til
 
 **Förtjäna hänvisningar.** Ge byggnadsvårdsföreningar, köksplanerare och fackredaktioner en konkret anledning att länka, exempelvis den daterade jämförelsen av ugnsmått eller en prisöversikt med öppet redovisat urval. Tillverkarens återförsäljarlista är relevant bara vid verklig återförsäljarrelation. Inga kontakter har tagits.
 
+## Underhåll av guider
+
+- Varje januari och vid regeländringar bör redaktionen granska bygglovsguiden mot Boverket, aktuell författningstext, prisbasbelopp och kommunernas nya taxor. Uppdatera även hänvisningarna i kassettguiden.
+- Vid uppdatering av skorstensguiderna, kontrollera paketpriser, meterpriser, rotavdrag och senaste version av Premoduls manual. Stäm av dragning, avstånd och kanalbedömning med en skorstensmontör eller sotare före publicering.
+- Vid ny katalogimport, kontrollera daterade prisjämförelser, vikt och antal utföranden i effektguiden. Kontrollera avstånd mot modellspecifika prestandadeklarationer. Exemplet märkt ”Contura XXX” i installationsanvisningarna gäller ingen specifik modell.
+- Inför publicering, låt fackman granska installationsavsnitten. Stäm av [i6 på sidan 7](https://www.contura.eu/download/18.788720f1843c48d89d4d/1791795719600/iav_contura_i6_se.pdf#page=7) med Contura. Ritningens bredd lämnar 15 mm totalt för två luftspalter på minst 8 mm. Kontrollera också [i4 Modern med tresidig ram](https://www.contura.eu/download/18.1bf11da0167c8fa4c674b89/1547797842518/SE_ms_Ci4_Modern_3-sidig.pdf) där ritningen visar flera djupmått.
+- För vägghängda [856W Style](https://www.contura.eu/download/18.7a0d4d117d0b32b7fdee/1636620807798/iav_C856W_Style_se.pdf#page=3) anger manualen höjd 697 mm och djup 379 mm. Katalogen anger 694 och 365 mm. Bekräfta version och artikelnummer innan en ändring. Kontrollera 856WG separat.
+
 ## Teknisk kontroll vid varje release
 
 ```sh
@@ -85,7 +100,7 @@ pnpm build
 pnpm seo:audit
 ```
 
-Kontrollen startar en tillfällig lokal Next-server och läser den byggda HTML-koden. Vid den här versionen omfattar den 454 adresser i webbplatskartan, varav 420 produktsidor, plus 56 fortsättningssidor. Alla adresser i kartan ska vara nåbara inom tre länkklick från startsidan. Testet kontrollerar bland annat huvudversion, sidtitlar, beskrivningar, H1, brödsmulor samt stickprov på filter, gamla länkar och 404.
+Kontrollen startar en tillfällig lokal Next-server och läser den byggda HTML-koden. Vid den här versionen omfattar den 461 adresser i webbplatskartan, varav 420 produktsidor, plus 56 fortsättningssidor. Alla adresser i kartan ska vara nåbara inom tre länkklick från startsidan. Testet kontrollerar bland annat huvudversion, sidtitlar, beskrivningar, H1, brödsmulor samt stickprov på filter, gamla länkar och 404.
 
 - Kategorier och varumärken har egna sidor. Sida två och framåt har egen huvudversion enligt [Googles råd om sidnumrering](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading). Vi håller sökningar och godtyckliga filter utanför webbplatskartan och använder `noindex`. Följ anropen i serverloggarna om antalet filteradresser växer. Se [råden om filtrerade adresser](https://developers.google.com/crawling/docs/faceted-navigation).
 - [Brödsmulor](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) speglar synliga länkar. Testa exemplen i Googles Rich Results Test efter lansering. Vi har avstått från produktpriser i strukturerade erbjudanden eftersom vi saknar verifierade erbjudanden, lagerstatus och egna recensioner. [Krav för produktutdrag](https://developers.google.com/search/docs/appearance/structured-data/product-snippet).

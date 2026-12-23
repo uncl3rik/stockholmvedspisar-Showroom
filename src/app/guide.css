@@ -261,6 +261,12 @@ body:has(.sv-header) {
 .sv-specs details a {margin-top:10px;display:flex;align-items:center;gap:10px;font-size:15px}
 .sv-article {max-width:800px;font-size:18px;line-height:1.75}
 .sv-article h2 {margin-top:42px;font-size:36px}
+.sv-article>h3 {margin-top:28px}
+.sv-article>:is(ul,ol) {padding-inline-start:1.4em;margin-block:18px}
+.sv-article>ol {list-style:decimal}
+.sv-article>ul {list-style:disc}
+.sv-article>:is(ul,ol) li+li {margin-top:8px}
+.sv-article>:is(ul,ol) li::marker {color:var(--accent);font-weight:600}
 .sv-article p {margin:18px 0}
 .sv-article h1+p {color:var(--sub);font-size:15px}
 .sv-article a:not(.sv-btn,.sv-crumbs a) {color:var(--accent)}
@@ -268,6 +274,17 @@ body:has(.sv-header) {
 .sv-table table {width:100%;font-size:16px;text-align:left}
 .sv-table :is(td,th) {padding:10px 12px;min-width:90px;border-bottom:1px solid var(--rule)}
 .sv-table th {background:var(--tint)}
+.sv-article .sv-table {line-height:1.45;overflow-wrap:normal}
+.sv-article .sv-table :is(td,th) {vertical-align:top;min-width:110px}
+.sv-article .sv-table td:not(:first-child):not([style]) {font:inherit;letter-spacing:normal}
+.sv-article .sv-table :is(td,th):first-child {min-width:145px}
+@media (max-width:700px) {
+  .sv-article .sv-table table {border-collapse:separate;border-spacing:0;font-size:15px}
+  .sv-article .sv-table :is(td,th) {padding:10px 8px;min-width:102px}
+  .sv-article .sv-table :is(td,th):first-child {position:sticky;left:0;min-width:118px;max-width:39vw;border-right:1px solid var(--rule);hyphens:auto}
+  .sv-article .sv-table td:first-child {background:var(--bg)}
+  .sv-article .sv-table tr>:nth-child(3):last-child:not([style]) {min-width:165px}
+}
 .sv-article .sv-btn {margin-top:25px;padding-block:10px;font-size:16px}
 @media(min-width:1150px){
   .sv-filters {grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}

@@ -12,8 +12,8 @@ export function Brands({list}:{list:Brand[]}){
     </Link>
   )}</div>
 }
-export function Articles(){
-  return <div className="sv-articles">{articles.map((a,i)=><Link className="belyst varm" key={a.slug} href={'/guider/'+a.slug}>
+export function Articles({limit}:{limit?:number}){
+  return <div className="sv-articles">{articles.slice(0,limit).map((a,i)=><Link className="belyst varm" key={a.slug} href={'/guider/'+a.slug}>
     {i<2&&<span aria-hidden="true" className="sv-type-art" data-type={a.type}/>}
     <div><h3 className="rubrik">{a.title}</h3><p>{a.summary}</p><span className="sv-link">Läs guiden <Icon/></span></div>
   </Link>)}</div>

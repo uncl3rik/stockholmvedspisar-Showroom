@@ -26,3 +26,5 @@ Här är sex exempel som visar hur proportionerna varierar. Klicka på modellnam
 **Om du vill ha en högre kamin** har de två versionerna av Jøtul F 361 Advance samma bredd och djup. High Top är 37,9 cm högre och väger 29 kg mer.
 
 Måtten gäller själva kaminerna. Hur mycket plats en färdig installation behöver framgår av installationsanvisningen för det aktuella utförandet och behöver bedömas utifrån förhållandena i rummet.
+
+En smal kamin kan ändå ge mycket värme. [Uppskatta hur många kW ditt rum behöver](/guider/hur-manga-kw-kamin).

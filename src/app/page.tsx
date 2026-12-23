@@ -57,7 +57,7 @@ export default async function Home({searchParams}:{searchParams:Promise<Query>})
       </section>}
       <section>
         <SectionTitle title="Guider inför ditt val" action="Alla guider" href="/guider"/>
-        <Articles/>
+        <Articles limit={6}/>
       </section>
     </div>
   </div>

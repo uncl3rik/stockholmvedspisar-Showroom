@@ -9,9 +9,16 @@ export const types = [
 export const articles = [
   {slug:'smala-braskaminer', type:'braskaminer', title:'Smala braskaminer upp till 45 cm', summary:'Se hur många modeller som också är högst 40 cm djupa och jämför yttermåtten.'},
   {slug:'vedspisar-med-ugn',type:'vedspisar',title:'Vedspis med ugn – vilken passar i köket?', summary:'Se hur stora formar som får plats i fem vedspisar från Josef Davidssons.'},
+  {slug:'spiskassett-oppen-spis',type:'insatser',title:'Vilken spiskassett passar i min öppna spis?',summary:'Mät öppningen och jämför sju kassetter. Se hur ramen, luftspalten och rökkanalen påverkar ditt val.'},
+  {slug:'hur-manga-kw-kamin',type:'braskaminer',title:'Hur många kW behöver min kamin?',summary:'Uppskatta värmebehovet utifrån yta och isolering. Jämför effekt och frånpris för sex kaminer.'},
   {slug:'braskamin-pris',type:'braskaminer',title:'Vad kostar en braskamin?',summary:'Se medianpriset i katalogen och vilka modeller som ryms inom 20 000 kr.'},
   {slug:'smalspis-30-cm',type:'vedspisar',title:'Smalspis 30 cm – Viking 30 eller JD 320?',summary:'Samma yttermått, olika luckor och handtag. Jämför fyra utföranden från Josef Davidssons.'},
+  {slug:'kamin-utan-skorsten',type:'braskaminer',title:'Kamin utan befintlig skorsten – vad krävs?',summary:'Jämför skorsten genom taket och längs fasaden. Se vad kamin och skorsten kan kosta och vilka delar som behöver ingå i offerten.'},
+  {slug:'gammal-skorsten-ny-kamin',type:'braskaminer',title:'Kan jag använda min gamla skorsten till en ny kamin?',summary:'Se vad sotaren behöver kontrollera, hur du jämför rökkanalens mått och vad insatsrör eller glidgjutning kan kosta.'},
   {slug:'jotul-i-520',type:'insatser',title:'Jøtul I 520 – F, FL, FR eller FRL?',summary:'Se var glaset sitter på de fyra insatserna och jämför bredd, djup och frånpris.'},
+  {slug:'taljstenskamin-eller-braskamin',type:'taljstenskaminer',title:'Täljstenskamin eller vanlig braskamin?',summary:'Jämför pris och vikt i sex modellpar och se hur mycket värme täljsten kan lagra.'},
+  {slug:'contura-810-eller-856',type:'braskaminer',title:'Contura 810 eller 856 – vad är skillnaden?',summary:'Jämför pris, sidoglas och avstånd till brännbar vägg för Contura 810 Style och 856 Style.'},
+  {slug:'bygglov-anmalan-kamin',type:'braskaminer',title:'Behöver man bygglov för kamin?',summary:'Se när du behöver anmäla en eldstad, vad kommunen kan begära och hur avgifterna skiljer sig i fyra kommuner.'},
 ];
 export type Brand = {id:string; name:string; count:number};
 export type Photo={src:string;alt:string};
